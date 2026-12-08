@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample report (synthetic outlets)</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1f23; --muted: #5f6570; --line: #e3e3df;
+    --accent: #2f5d8a; --accent-soft: #e8eef5; --good: #2e7d4f; --bad: #b3412e; --chip: #eef0f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --panel: #1d2024; --ink: #e8e9eb; --muted: #9aa1ab; --line: #2e3238;
+            --accent: #7fb0e0; --accent-soft: #1f2a36; --good: #6cc391; --bad: #ec8a76; --chip: #262a30; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+  .chip b { font-weight: 600; }
+  .pill { display: inline-block; border-radius: 6px; padding: 1px 8px; margin: 2px 3px 2px 0; font-size: 13px;
+          color: #fff; background: var(--c); white-space: nowrap; }
+  .pill small { opacity: .85; margin-left: 3px; }
+  .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .step .n { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .step .t { font-weight: 600; margin: 2px 0 4px; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 40%; color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) { .pipeline { grid-template-columns: 1fr 1fr; } .step::after { display: none; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+       border-bottom: 1px solid var(--line); padding: 8px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 8px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: var(--chip); border-radius: 4px; overflow: hidden; min-width: 70px; }
+  .bar > span { display: block; height: 100%; background: var(--c, var(--accent)); }
+  .score { display: inline-block; min-width: 46px; text-align: center; font-weight: 700; color: #fff; border-radius: 6px;
+           padding: 2px 6px; background: var(--c); font-variant-numeric: tabular-nums; }
+  .story { margin: 0 0 22px; }
+  .story-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .best { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .note { font-size: 13.5px; margin: 4px 0; padding-left: 14px; position: relative; }
+  .note::before { content: "•"; position: absolute; left: 2px; color: var(--muted); }
+  .note.more_charged::before, .note.hostile::before { color: var(--bad); }
+  .note.softer::before, .note.agentless::before { color: #c78a1c; }
+  .note.sympathetic::before { color: #6f6bd1; }
+  .reason { font-size: 13px; margin: 2px 0; }
+  .reason.plus { color: var(--good); } .reason.minus { color: var(--bad); }
+  details > summary { cursor: pointer; color: var(--accent); font-size: 13.5px; margin-top: 10px; }
+  .comp { display: grid; grid-template-columns: 170px 1fr 44px; gap: 6px 10px; align-items: center; font-size: 13px; margin: 8px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .grad { width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, hsl(150 35% 45%), hsl(75 55% 45%), hsl(0 75% 45%)); }
+  .muted { color: var(--muted); }
+  .q { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  footer { margin-top: 50px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sample report (synthetic outlets)</h1>
+  <p class="sub">Compares stories across news organizations and scores source reliability</p>
+  <div class="chips">
+    <span class="chip"><b>15</b> articles</span>
+    <span class="chip"><b>6</b> outlets</span>
+    <span class="chip"><b>3</b> stories covered by 2+ outlets</span>
+    <span class="chip"><b>15</b> with full text</span>
+    <span class="chip">semantic vectors: <b>LSA (14 dims)</b></span>
+    <span class="chip">generated 2026-12-08T17:23:19+00:00</span>
+  </div>
+
+  <h2>How a topic moves through the analyzer</h2>
+  <div class="pipeline">
+    <div class="step"><div class="n">1</div><div class="t">Scrape</div><p>RSS feeds from 6 outlets, full article text where robots.txt allows.</p></div>
+    <div class="step"><div class="n">2</div><div class="t">Vectorize</div><p>8 vector spaces: semantic, keywords, entities, phrasing, word_choice, framing, style, tone.</p></div>
+    <div class="step"><div class="n">3</div><div class="t">Group stories</div><p>Semantic, keyword, entity and phrasing vectors vote; articles group only when they agree.</p></div>
+    <div class="step"><div class="n">4</div><div class="t">Compare word choice</div><p>Died vs killed vs murdered, protesters vs rioters, migrants vs illegal aliens…</p></div>
+    <div class="step"><div class="n">5</div><div class="t">Score reliability</div><p>Sourcing, neutral language, corroboration, framing vs other outlets and more.</p></div>
+  </div>
+
+  <h2>Outlets</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>#</th><th>Outlet</th><th class="num">Score</th><th>Sourcing</th><th>Neutral language</th><th>Corroboration</th><th class="num">Articles</th><th class="num">Loaded words / 100</th><th>Most-used charged words</th></tr></thead>
+      <tbody>
+      
+        <tr>
+          <td class="muted">1</td>
+          <td><b>Meridian Wire</b></td>
+          <td class="num"><span class="score" style="--c: hsl(120 60% 42%)">84.4</span></td>
+          
+          <td><div class="bar" title="99%"><span style="width: 99%"></span></div></td>
+          
+          <td><div class="bar" title="100%"><span style="width: 100%"></span></div></td>
+          
+          <td><div class="bar" title="79%"><span style="width: 79%"></span></div></td>
+          
+          <td class="num">3</td>
+          <td class="num">0.00</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td class="muted">2</td>
+          <td><b>Summit Daily Post</b></td>
+          <td class="num"><span class="score" style="--c: hsl(105 60% 42%)">73.3</span></td>
+          
+          <td><div class="bar" title="99%"><span style="width: 99%"></span></div></td>
+          
+          <td><div class="bar" title="100%"><span style="width: 100%"></span></div></td>
+          
+          <td><div class="bar" title="94%"><span style="width: 94%"></span></div></td>
+          
+          <td class="num">3</td>
+          <td class="num">0.00</td>
+          <td></td>
+        </tr>
+      
+        <tr>
+          <td class="muted">3</td>
+          <td><b>Coastal Dispatch</b></td>
+          <td class="num"><span class="score" style="--c: hsl(103 60% 42%)">71.5</span></td>
+          
+          <td><div class="bar" title="96%"><span style="width: 96%"></span></div></td>
+          
+          <td><div class="bar" title="65%"><span style="width: 65%"></span></div></td>
+          
+          <td><div class="bar" title="100%"><span style="width: 100%"></span></div></td>
+          
+          <td class="num">3</td>
+          <td class="num">1.27</td>
+          <td><span class="chip">plunge</span> <span class="chip">tumble</span> <span class="chip">stunning</span> <span class="chip">spike</span> </td>
+        </tr>
+      
+        <tr>
+          <td class="muted">4</td>
+          <td><b>Lakeview Ledger</b></td>
+          <td class="num"><span class="score" style="--c: hsl(84 60% 42%)">57.2</span></td>
+          
+          <td><div class="bar" title="84%"><span style="width: 84%"></span></div></td>
+          
+          <td><div class="bar" title="36%"><span style="width: 36%"></span></div></td>
+          
+          <td><div class="bar" title="91%"><span style="width: 91%"></span></div></td>
+          
+          <td class="num">2</td>
+          <td class="num">3.07</td>
+          <td><span class="chip">massacre</span> <span class="chip">gun down</span> <span class="chip">crackdown</span> <span class="chip">brutal</span> <span class="chip">horrifying</span> </td>
+        </tr>
+      
+        <tr>
+          <td class="muted">5</td>
+          <td><b>Northgate Herald</b></td>
+          <td class="num"><span class="score" style="--c: hsl(84 60% 42%)">56.8</span></td>
+          
+          <td><div class="bar" title="87%"><span style="width: 87%"></span></div></td>
+          
+          <td><div class="bar" title="11%"><span style="width: 11%"></span></div></td>
+          
+          <td><div class="bar" title="93%"><span style="width: 93%"></span></div></td>
+          
+          <td class="num">2</td>
+          <td class="num">3.73</td>
+          <td><span class="chip">rioter</span> <span class="chip">chaos</span> <span class="chip">illegal immigrant</span> <span class="chip">flood</span> <span class="chip">mob</span> </td>
+        </tr>
+      
+        <tr>
+          <td class="muted">6</td>
+          <td><b>The Evening Bugle</b></td>
+          <td class="num"><span class="score" style="--c: hsl(70 60% 42%)">46.0</span></td>
+          
+          <td><div class="bar" title="29%"><span style="width: 29%"></span></div></td>
+          
+          <td><div class="bar" title="8%"><span style="width: 8%"></span></div></td>
+          
+          <td><div class="bar" title="82%"><span style="width: 82%"></span></div></td>
+          
+          <td class="num">2</td>
+          <td class="num">5.10</td>
+          <td><span class="chip">border crisis</span> <span class="chip">jaw-dropping</span> <span class="chip">crater</span> <span class="chip">nosedive</span> <span class="chip">shocking</span> </td>
+        </tr>
+      
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Stories covered by more than one outlet</h2>
+  <div class="legend"><span>word charge:</span><span>neutral</span><span class="grad"></span><span>loaded</span></div>
+  <p class="meta">Each story is a group of articles that the semantic, keyword, entity and phrasing vectors agree describe the same event. Words inside direct quotes are not counted - they are the speaker's choice, not the outlet's.</p>
+
+  
+  
+  <section class="panel story" id="story-1">
+    <div class="story-head">
+      <div>
+        <h3>Story 1: Three dead after police and demonstrators clash in Port Calder</h3>
+        <div class="meta">5 outlets · 5 articles · grouping confidence 77%</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:8px"><span class="chip">police</span><span class="chip">officers</span><span class="chip">port calder</span><span class="chip">reyes</span><span class="chip">square</span><span class="chip">tax</span></div>
+
+    <h4>Vector agreement</h4>
+    <div class="chips">
+      <span class="chip" title="share of article pairs this vector space matched">semantic <b>50%</b></span><span class="chip" title="share of article pairs this vector space matched">keywords <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">entities <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">phrasing <b>70%</b></span>
+      <span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">word choice similarity <b>24%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">framing similarity <b>58%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">style similarity <b>71%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">tone similarity <b>67%</b></span>
+    </div>
+
+    <div class="best">
+      <b>Most reliable coverage:</b> <span class="score" style="--c: hsl(129 60% 42%)">91.7</span>
+      Meridian Wire — <a href="https://example.com/meridian-wire/port-calder-protest-deaths" target="_blank" rel="noopener">Three dead after police and demonstrators clash in Port Calder</a>
+    </div>
+
+    
+    
+    <h4>Word choice</h4>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Describing deaths</b> <span class="muted">· most outlets used “die” · most neutral used: “die”</span></div>
+        <p class="q">How did the outlet describe people dying?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Coastal Dispatch</td>
+              <td><span class="pill" style="--c: hsl(75 55% 45%)" title="charge 0.5 · agency 0.6 · valence 0.0 · certainty 0.0">shot and killed<small>×2</small></span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency -1.0 · valence 0.0 · certainty 0.0">die</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency -0.5 · valence 0.0 · certainty 0.0">death</span>
+                <span class="muted" style="font-size:12px">headline: shot and killed</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.25"><span style="width: 25%; --c: hsl(112 45% 45%)"></span></div></td>
+              
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">mixed / passive</td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(8 73% 45%)" title="charge 0.95 · agency 1.0 · valence 0.6 · certainty 0.0">massacre</span><span class="pill" style="--c: hsl(45 63% 45%)" title="charge 0.7 · agency 0.7 · valence 0.0 · certainty 0.0">gun down</span><span class="pill" style="--c: hsl(8 73% 45%)" title="charge 0.95 · agency 1.0 · valence 0.6 · certainty 0.0">slaughter</span><span class="pill" style="--c: hsl(30 67% 45%)" title="charge 0.8 · agency 1.0 · valence 0.5 · certainty 0.4">murder</span><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.3 · valence 0.4 · certainty 0.0">carnage</span>
+                <span class="muted" style="font-size:12px">headline: massacre</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.86"><span style="width: 86%; --c: hsl(21 69% 45%)"></span></div></td>
+              
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">actor named (active voice)</td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency -1.0 · valence 0.0 · certainty 0.0">die<small>×2</small></span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.0"><span style="width: 0%; --c: hsl(150 35% 45%)"></span></div></td>
+              
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">no actor named</td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(105 47% 45%)" title="charge 0.3 · agency 0.3 · valence 0.0 · certainty 0.0">kill</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.3"><span style="width: 30%; --c: hsl(105 47% 45%)"></span></div></td>
+              
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">no actor named</td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Summit Daily Post</td>
+              <td><span class="pill" style="--c: hsl(135 39% 45%)" title="charge 0.1 · agency -1.0 · valence 0.2 · certainty 0.0">lose their lives</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.1"><span style="width: 10%; --c: hsl(135 39% 45%)"></span></div></td>
+              
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">no actor named</td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Lakeview Ledger used more charged words (massacre, slaughter) than the other outlets (who mostly used &#39;die&#39;).</div><div class="note sympathetic">Lakeview Ledger&#39;s wording casts the people involved more sympathetically (massacre, slaughter).</div><div class="note softer">Meridian Wire used calmer words (die) than the other outlets (who mostly used &#39;shot and killed&#39;).</div>
+      </div>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Naming protesters</b> <span class="muted">· most outlets used “demonstrator” · most neutral used: “demonstrator”</span></div>
+        <p class="q">What did the outlet call the people protesting?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Coastal Dispatch</td>
+              <td><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protester<small>×2</small></span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstrator</span>
+                <span class="muted" style="font-size:12px">headline: protester</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.033"><span style="width: 3%; --c: hsl(145 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(90 51% 45%)" title="charge 0.4 · agency 0.0 · valence 0.6 · certainty 0.0">peaceful protester<small>×2</small></span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">crowd</span><span class="pill" style="--c: hsl(128 41% 45%)" title="charge 0.15 · agency 0.0 · valence 0.2 · certainty 0.0">activist</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstrator</span>
+                <span class="muted" style="font-size:12px">headline: peaceful protester</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.2"><span style="width: 20%; --c: hsl(120 43% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstrator<small>×2</small></span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protester</span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">crowd</span>
+                <span class="muted" style="font-size:12px">headline: demonstrator</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.025"><span style="width: 2%; --c: hsl(146 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(30 67% 45%)" title="charge 0.8 · agency 0.0 · valence -0.8 · certainty 0.0">rioter<small>×2</small></span><span class="pill" style="--c: hsl(22 69% 45%)" title="charge 0.85 · agency 0.0 · valence -0.9 · certainty 0.0">mob</span><span class="pill" style="--c: hsl(45 63% 45%)" title="charge 0.7 · agency 0.0 · valence -0.7 · certainty 0.0">agitator</span><span class="pill" style="--c: hsl(8 73% 45%)" title="charge 0.95 · agency 0.0 · valence -1.0 · certainty 0.0">thug</span>
+                <span class="muted" style="font-size:12px">headline: rioter</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.82"><span style="width: 82%; --c: hsl(27 68% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Summit Daily Post</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstrator</span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">crowd</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.025"><span style="width: 2%; --c: hsl(146 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Northgate Herald used more charged words (thug, mob) than the other outlets (who mostly used &#39;demonstrator&#39;).</div><div class="note hostile">Northgate Herald&#39;s wording casts the people involved more negatively (thug, mob).</div>
+      </div>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Naming the protest</b> <span class="muted">· most outlets used “protest” · most neutral used: “demonstration”</span></div>
+        <p class="q">What did the outlet call the gathering?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Coastal Dispatch</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstration</span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protest</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.025"><span style="width: 2%; --c: hsl(146 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstration</span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protest</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.025"><span style="width: 2%; --c: hsl(146 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protest<small>×2</small></span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">demonstration</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.033"><span style="width: 3%; --c: hsl(145 36% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(30 67% 45%)" title="charge 0.8 · agency 0.0 · valence -0.8 · certainty 0.0">riot</span><span class="pill" style="--c: hsl(98 49% 45%)" title="charge 0.35 · agency 0.0 · valence -0.3 · certainty 0.0">unrest</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.575"><span style="width: 57%; --c: hsl(64 58% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Summit Daily Post</td>
+              <td><span class="pill" style="--c: hsl(98 49% 45%)" title="charge 0.35 · agency 0.0 · valence -0.3 · certainty 0.0">unrest<small>×2</small></span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">protest</span>
+                <span class="muted" style="font-size:12px">headline: unrest</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.25"><span style="width: 25%; --c: hsl(112 45% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Northgate Herald used more charged words (riot, unrest) than the other outlets (who mostly used &#39;protest&#39;).</div><div class="note hostile">Northgate Herald&#39;s wording casts the people involved more negatively (riot, unrest).</div>
+      </div>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Naming the violent event</b> <span class="muted">· most outlets used “clash” · most neutral used: “incident”</span></div>
+        <p class="q">What did the outlet call the event itself?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Coastal Dispatch</td>
+              <td><span class="pill" style="--c: hsl(120 43% 45%)" title="charge 0.2 · agency 0.0 · valence 0.0 · certainty 0.0">clash<small>×2</small></span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.2"><span style="width: 20%; --c: hsl(120 43% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.8 · valence 0.3 · certainty 0.0">crackdown</span><span class="pill" style="--c: hsl(75 55% 45%)" title="charge 0.5 · agency 0.7 · valence 0.0 · certainty 0.0">attack</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.55"><span style="width: 55%; --c: hsl(68 57% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(120 43% 45%)" title="charge 0.2 · agency 0.0 · valence 0.0 · certainty 0.0">clash<small>×2</small></span>
+                <span class="muted" style="font-size:12px">headline: clash</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.2"><span style="width: 20%; --c: hsl(120 43% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(75 55% 45%)" title="charge 0.5 · agency 0.7 · valence 0.0 · certainty 0.0">attack</span>
+                <span class="muted" style="font-size:12px">headline: attack</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.5"><span style="width: 50%; --c: hsl(75 55% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Summit Daily Post</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency -0.6 · valence 0.0 · certainty 0.0">incident</span><span class="pill" style="--c: hsl(112 45% 45%)" title="charge 0.25 · agency 0.0 · valence 0.0 · certainty 0.0">confrontation</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.125"><span style="width: 12%; --c: hsl(131 40% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Lakeview Ledger used more charged words (crackdown, attack) than the other outlets (who mostly used &#39;clash&#39;).</div><div class="note more_charged">Northgate Herald used more charged words (attack) than the other outlets (who mostly used &#39;clash&#39;).</div>
+      </div>
+    
+    
+    <p class="meta">Outlets agreed on: reporting what people said (“say”).</p>
+    
+
+    <div class="grid2">
+      <div>
+        <h4>Names most outlets reported</h4>
+        <div class="chips"><span class="chip">port calder</span><span class="chip">dana reyes</span><span class="chip">martin oyelaran</span><span class="chip">harbor square</span><span class="chip">ines halloran</span><span class="chip">samir kostas</span></div>
+      </div>
+      <div>
+        <h4>Figures</h4>
+        
+        <table><tbody>
+          
+          <tr><td>officer injured</td>
+              <td><b>12</b> <span class="muted">(Coastal Dispatch, Meridian Wire, Summit Daily Post)</span>
+                  <div class="reason minus">Northgate Herald: 15</div></td></tr>
+          
+          <tr><td>people dead</td>
+              <td><b>3</b> <span class="muted">(Coastal Dispatch, Meridian Wire, Northgate Herald, Summit Daily Post)</span>
+                  <div class="reason minus">Lakeview Ledger: 4</div></td></tr>
+          
+        </tbody></table>
+        
+      </div>
+    </div>
+
+    <h4>Coverage ranked by reliability</h4>
+    <table><tbody>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(129 60% 42%)">91.7</span></td>
+        <td>
+          <b>Meridian Wire</b> — <a href="https://example.com/meridian-wire/port-calder-protest-deaths" target="_blank" rel="noopener">Three dead after police and demonstrators clash in Port Calder</a>
+          <div class="meta">185 words · 2026-12-05 21:10 UTC · Ana Whitlock · confidence 100%</div>
+          <div class="reason plus">+ Well sourced: 2 direct quotes and frequent attribution.</div><div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason plus">+ 67% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason plus">+ States what it could not verify or who declined to comment.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 99%; --c: hsl(139 60% 42%)"></span></div><span class="num">99%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 78%; --c: hsl(111 60% 42%)"></span></div><span class="num">78%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 83%; --c: hsl(118 60% 42%)"></span></div><span class="num">83%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 80%; --c: hsl(114 60% 42%)"></span></div><span class="num">80%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 94%; --c: hsl(132 60% 42%)"></span></div><span class="num">94%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(115 60% 42%)">81.0</span></td>
+        <td>
+          <b>Coastal Dispatch</b> — <a href="https://example.com/coastal-dispatch/police-shoot-protesters-port-calder" target="_blank" rel="noopener">Police shot and killed three protesters in Port Calder, officials say</a>
+          <div class="meta">118 words · 2026-12-06 08:05 UTC · R. Okafor · confidence 79%</div>
+          <div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason plus">+ 90% of its names and figures also appear in other outlets&#39; coverage.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 99%; --c: hsl(139 60% 42%)"></span></div><span class="num">99%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 81%; --c: hsl(115 60% 42%)"></span></div><span class="num">81%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 82%; --c: hsl(117 60% 42%)"></span></div><span class="num">82%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 86%; --c: hsl(122 60% 42%)"></span></div><span class="num">86%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 87%; --c: hsl(123 60% 42%)"></span></div><span class="num">87%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(109 60% 42%)">76.3</span></td>
+        <td>
+          <b>Summit Daily Post</b> — <a href="https://example.com/summit-daily-post/three-dead-unrest-port-calder" target="_blank" rel="noopener">Three dead after unrest in Port Calder</a>
+          <div class="meta">104 words · 2026-12-05 23:30 UTC · Jordan Mbeki · confidence 69%</div>
+          <div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ 70% of its names and figures also appear in other outlets&#39; coverage.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 64%; --c: hsl(94 60% 42%)"></span></div><span class="num">64%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 88%; --c: hsl(124 60% 42%)"></span></div><span class="num">88%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 85%; --c: hsl(121 60% 42%)"></span></div><span class="num">85%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 77%; --c: hsl(110 60% 42%)"></span></div><span class="num">77%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(84 60% 42%)">57.3</span></td>
+        <td>
+          <b>Northgate Herald</b> — <a href="https://example.com/northgate-herald/rioters-attack-police-port-calder" target="_blank" rel="noopener">Rioters attack police in Port Calder; three dead in the chaos</a>
+          <div class="meta">118 words · 2026-12-06 01:15 UTC · T. Brandvold · confidence 79%</div>
+          <div class="reason minus">- Charged wording: &#39;agitators&#39;, &#39;chaos&#39;, &#39;mob&#39;, &#39;riot&#39;, &#39;rioters&#39;, &#39;thugs&#39;.</div><div class="reason minus">- Naming the violent event: used &#39;attack&#39; - more charged than other outlets, who mostly used &#39;clash&#39;.</div><div class="reason minus">- Naming protesters: used &#39;rioter&#39;, &#39;mob&#39;, &#39;agitator&#39;, &#39;thug&#39; - more charged than other outlets, who mostly used &#39;demonstrator&#39;.</div><div class="reason minus">- Naming the protest: used &#39;riot&#39;, &#39;unrest&#39; - more charged than other outlets, who mostly used &#39;protest&#39;.</div><div class="reason plus">+ 83% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason minus">- Reports 15 (officer injured) where 3 other outlets report 12.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 88%; --c: hsl(125 60% 42%)"></span></div><span class="num">88%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 10%; --c: hsl(24 60% 42%)"></span></div><span class="num">10%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 30%; --c: hsl(49 60% 42%)"></span></div><span class="num">30%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 85%; --c: hsl(121 60% 42%)"></span></div><span class="num">85%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 68%; --c: hsl(98 60% 42%)"></span></div><span class="num">68%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 56%; --c: hsl(83 60% 42%)"></span></div><span class="num">56%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(73 60% 42%)">48.2</span></td>
+        <td>
+          <b>Lakeview Ledger</b> — <a href="https://example.com/lakeview-ledger/police-massacre-peaceful-protesters" target="_blank" rel="noopener">Police massacre peaceful protesters in Port Calder</a>
+          <div class="meta">130 words · 2026-12-05 22:40 UTC · confidence 87%</div>
+          <div class="reason minus">- Relies on anonymous sources.</div><div class="reason minus">- Charged wording: &#39;brutal&#39;, &#39;carnage&#39;, &#39;crackdown&#39;, &#39;gunned down&#39;, &#39;horrifying&#39;, &#39;massacre&#39;.</div><div class="reason minus">- Describing deaths: used &#39;massacre&#39;, &#39;gun down&#39;, &#39;slaughter&#39;, &#39;murder&#39;, &#39;carnage&#39; - more charged than other outlets, who mostly used &#39;die&#39;.</div><div class="reason minus">- Naming the violent event: used &#39;crackdown&#39;, &#39;attack&#39; - more charged than other outlets, who mostly used &#39;clash&#39;.</div><div class="reason plus">+ 80% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason minus">- Reports 4 (people dead) where 4 other outlets report 3.</div><div class="reason minus">- Headline is more charged than the article body.</div><div class="reason minus">- Uses first/second person or &#39;should/must&#39; outside of quotes.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 69%; --c: hsl(100 60% 42%)"></span></div><span class="num">69%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 3%; --c: hsl(14 60% 42%)"></span></div><span class="num">3%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 36%; --c: hsl(57 60% 42%)"></span></div><span class="num">36%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 81%; --c: hsl(116 60% 42%)"></span></div><span class="num">81%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 64%; --c: hsl(93 60% 42%)"></span></div><span class="num">64%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 63%; --c: hsl(92 60% 42%)"></span></div><span class="num">63%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 36%; --c: hsl(57 60% 42%)"></span></div><span class="num">36%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 45%; --c: hsl(68 60% 42%)"></span></div><span class="num">45%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+    </tbody></table>
+
+    
+    <details><summary>Pairwise similarity in every vector space</summary>
+      <table>
+        <thead><tr><th>Pair</th><th class="num">Fused</th><th class="num">semantic</th><th class="num">keywords</th><th class="num">entities</th><th class="num">phrasing</th><th class="num">word choice</th><th class="num">framing</th><th class="num">style</th><th class="num">tone</th></tr></thead>
+        <tbody>
+        
+          <tr><td>Meridian Wire ↔ Coastal Dispatch</td><td class="num">100%</td>
+          <td class="num">0.36</td><td class="num">0.35</td><td class="num">0.60</td><td class="num">0.15</td><td class="num">0.65</td><td class="num">0.85</td><td class="num">0.68</td><td class="num">0.78</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Summit Daily Post</td><td class="num">99%</td>
+          <td class="num">0.30</td><td class="num">0.30</td><td class="num">0.51</td><td class="num">0.11</td><td class="num">0.38</td><td class="num">0.93</td><td class="num">0.75</td><td class="num">0.94</td></tr>
+        
+          <tr><td>Summit Daily Post ↔ Coastal Dispatch</td><td class="num">98%</td>
+          <td class="num">0.25</td><td class="num">0.25</td><td class="num">0.65</td><td class="num">0.08</td><td class="num">0.18</td><td class="num">0.80</td><td class="num">0.83</td><td class="num">0.94</td></tr>
+        
+          <tr><td>Northgate Herald ↔ Summit Daily Post</td><td class="num">90%</td>
+          <td class="num">0.20</td><td class="num">0.20</td><td class="num">0.50</td><td class="num">0.06</td><td class="num">0.27</td><td class="num">0.55</td><td class="num">0.91</td><td class="num">0.49</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Northgate Herald</td><td class="num">84%</td>
+          <td class="num">0.17</td><td class="num">0.18</td><td class="num">0.62</td><td class="num">0.06</td><td class="num">0.12</td><td class="num">0.53</td><td class="num">0.83</td><td class="num">0.30</td></tr>
+        
+          <tr><td>Northgate Herald ↔ Coastal Dispatch</td><td class="num">74%</td>
+          <td class="num">0.15</td><td class="num">0.15</td><td class="num">0.53</td><td class="num">0.04</td><td class="num">0.06</td><td class="num">0.52</td><td class="num">0.87</td><td class="num">0.70</td></tr>
+        
+          <tr><td>Lakeview Ledger ↔ Coastal Dispatch</td><td class="num">73%</td>
+          <td class="num">0.15</td><td class="num">0.15</td><td class="num">0.39</td><td class="num">0.03</td><td class="num">0.16</td><td class="num">0.49</td><td class="num">0.49</td><td class="num">0.70</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Lakeview Ledger</td><td class="num">66%</td>
+          <td class="num">0.14</td><td class="num">0.14</td><td class="num">0.37</td><td class="num">0.02</td><td class="num">0.27</td><td class="num">0.41</td><td class="num">0.52</td><td class="num">0.72</td></tr>
+        
+          <tr><td>Lakeview Ledger ↔ Northgate Herald</td><td class="num">48%</td>
+          <td class="num">0.10</td><td class="num">0.10</td><td class="num">0.38</td><td class="num">0.01</td><td class="num">0.11</td><td class="num">0.36</td><td class="num">0.66</td><td class="num">0.36</td></tr>
+        
+          <tr><td>Lakeview Ledger ↔ Summit Daily Post</td><td class="num">42%</td>
+          <td class="num">0.11</td><td class="num">0.11</td><td class="num">0.16</td><td class="num">0.01</td><td class="num">0.20</td><td class="num">0.40</td><td class="num">0.60</td><td class="num">0.76</td></tr>
+        
+        </tbody>
+      </table>
+    </details>
+    
+  </section>
+  
+  
+  <section class="panel story" id="story-2">
+    <div class="story-head">
+      <div>
+        <h3>Story 2: Central bank lifts rate to 5.25% to fight inflation</h3>
+        <div class="meta">4 outlets · 4 articles · grouping confidence 91%</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:8px"><span class="chip">bank</span><span class="chip">central</span><span class="chip">rate</span><span class="chip">inflation</span><span class="chip">key</span><span class="chip">andrada</span></div>
+
+    <h4>Vector agreement</h4>
+    <div class="chips">
+      <span class="chip" title="share of article pairs this vector space matched">semantic <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">keywords <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">entities <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">phrasing <b>83%</b></span>
+      <span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">word choice similarity <b>8%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">framing similarity <b>82%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">style similarity <b>43%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">tone similarity <b>53%</b></span>
+    </div>
+
+    <div class="best">
+      <b>Most reliable coverage:</b> <span class="score" style="--c: hsl(110 60% 42%)">76.9</span>
+      Meridian Wire — <a href="https://example.com/meridian-wire/veloria-central-bank-raises-rates" target="_blank" rel="noopener">Veloria central bank raises key rate to 5.25%; shares fall</a>
+    </div>
+
+    
+    
+    <h4>Word choice</h4>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Describing economic moves</b> <span class="muted">· most outlets used “increase” · most neutral used: “fall”</span></div>
+        <p class="q">How did the outlet describe numbers going up or down?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Coastal Dispatch</td>
+              <td><span class="pill" style="--c: hsl(38 65% 45%)" title="charge 0.75 · agency 0.0 · valence 0.0 · certainty 0.0">plunge<small>×2</small></span><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.0 · valence 0.0 · certainty 0.0">tumble</span><span class="pill" style="--c: hsl(105 47% 45%)" title="charge 0.3 · agency 0.0 · valence 0.0 · certainty 0.0">slide</span><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.0 · valence 0.0 · certainty 0.0">spike</span>
+                <span class="muted" style="font-size:12px">headline: plunge</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.6"><span style="width: 60%; --c: hsl(60 59% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">fall<small>×2</small></span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">increase</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">rise</span><span class="pill" style="--c: hsl(142 37% 45%)" title="charge 0.05 · agency 0.0 · valence 0.0 · certainty 0.0">gain</span>
+                <span class="muted" style="font-size:12px">headline: fall</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.01"><span style="width: 1%; --c: hsl(148 35% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Summit Daily Post</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">increase</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">decline</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">rise</span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">edge up</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.0"><span style="width: 0%; --c: hsl(150 35% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">The Evening Bugle</td>
+              <td><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.0 · valence 0.0 · certainty 0.0">crater</span><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.0 · valence 0.0 · certainty 0.0">nosedive</span><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.0 · valence 0.0 · certainty 0.0">crash</span><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.0 · valence 0.0 · certainty 0.0">skyrocket</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.9"><span style="width: 90%; --c: hsl(15 71% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Coastal Dispatch used more charged words (plunge, tumble) than the other outlets (who mostly used &#39;fall&#39;).</div><div class="note softer">Meridian Wire used calmer words (fall, increase) than the other outlets (who mostly used &#39;plunge&#39;).</div><div class="note softer">Summit Daily Post used calmer words (increase, decline) than the other outlets (who mostly used &#39;plunge&#39;).</div><div class="note more_charged">The Evening Bugle used more charged words (crater, nosedive) than the other outlets (who mostly used &#39;plunge&#39;).</div>
+      </div>
+    
+    
+    <p class="meta">Outlets agreed on: reporting what people said (“say”).</p>
+    
+
+    <div class="grid2">
+      <div>
+        <h4>Names most outlets reported</h4>
+        <div class="chips"><span class="chip">vx-40</span><span class="chip">paul andrada</span><span class="chip">halden securities</span><span class="chip">clara osei</span><span class="chip">veloria</span></div>
+      </div>
+      <div>
+        <h4>Figures</h4>
+        <span class="muted">No comparable figures (death tolls, injuries, arrests, crowd sizes…)</span>
+      </div>
+    </div>
+
+    <h4>Coverage ranked by reliability</h4>
+    <table><tbody>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(110 60% 42%)">76.9</span></td>
+        <td>
+          <b>Meridian Wire</b> — <a href="https://example.com/meridian-wire/veloria-central-bank-raises-rates" target="_blank" rel="noopener">Veloria central bank raises key rate to 5.25%; shares fall</a>
+          <div class="meta">102 words · 2026-12-03 14:20 UTC · Hugo Lindqvist · confidence 68%</div>
+          <div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 98%; --c: hsl(138 60% 42%)"></span></div><span class="num">98%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 86%; --c: hsl(122 60% 42%)"></span></div><span class="num">86%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 62%; --c: hsl(91 60% 42%)"></span></div><span class="num">62%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 96%; --c: hsl(135 60% 42%)"></span></div><span class="num">96%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(105 60% 42%)">73.4</span></td>
+        <td>
+          <b>Summit Daily Post</b> — <a href="https://example.com/summit-daily-post/central-bank-rate-decision" target="_blank" rel="noopener">Central bank lifts rate to 5.25% to fight inflation</a>
+          <div class="meta">77 words · 2026-12-03 15:10 UTC · Mira Castell · confidence 51%</div>
+          <div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason plus">+ 83% of its names and figures also appear in other outlets&#39; coverage.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 99%; --c: hsl(138 60% 42%)"></span></div><span class="num">99%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 85%; --c: hsl(120 60% 42%)"></span></div><span class="num">85%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 97%; --c: hsl(136 60% 42%)"></span></div><span class="num">97%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(88 60% 42%)">60.2</span></td>
+        <td>
+          <b>Coastal Dispatch</b> — <a href="https://example.com/coastal-dispatch/stocks-plunge-rate-hike" target="_blank" rel="noopener">Stocks plunge as Veloria central bank hikes rates again</a>
+          <div class="meta">81 words · 2026-12-03 16:00 UTC · confidence 54%</div>
+          <div class="reason minus">- Charged wording: &#39;plunge&#39;, &#39;plunged&#39;, &#39;spiked&#39;, &#39;stunning&#39;, &#39;tumbled&#39;.</div><div class="reason minus">- Describing economic moves: used &#39;plunge&#39;, &#39;tumble&#39;, &#39;slide&#39;, &#39;spike&#39; - more charged than other outlets, who mostly used &#39;fall&#39;.</div><div class="reason plus">+ 83% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason minus">- Headline is more charged than the article body.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 95%; --c: hsl(134 60% 42%)"></span></div><span class="num">95%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 13%; --c: hsl(27 60% 42%)"></span></div><span class="num">13%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 55%; --c: hsl(82 60% 42%)"></span></div><span class="num">55%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 93%; --c: hsl(131 60% 42%)"></span></div><span class="num">93%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 58%; --c: hsl(86 60% 42%)"></span></div><span class="num">58%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 45%; --c: hsl(68 60% 42%)"></span></div><span class="num">45%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(61 60% 42%)">39.0</span></td>
+        <td>
+          <b>The Evening Bugle</b> — <a href="https://example.com/evening-bugle/opinion/rate-hike-mortgage" target="_blank" rel="noopener">You won&#39;t believe what the central bank just did to your mortgage!</a>
+          <div class="meta">83 words · 2026-12-03 19:45 UTC · confidence 55%</div>
+          <div class="reason minus">- Few attributed statements or quotes.</div><div class="reason minus">- Charged wording: &#39;crashed&#39;, &#39;cratered&#39;, &#39;disaster&#39;, &#39;furious&#39;, &#39;make no mistake&#39;, &#39;nosedive&#39;.</div><div class="reason minus">- Describing economic moves: used &#39;crater&#39;, &#39;nosedive&#39;, &#39;crash&#39;, &#39;skyrocket&#39; - more charged than other outlets, who mostly used &#39;fall&#39;.</div><div class="reason plus">+ 75% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason minus">- Clickbait-style or question headline.</div><div class="reason minus">- Opinion / commentary piece (judged by its URL).</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 0%; --c: hsl(10 60% 42%)"></span></div><span class="num">0%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 0%; --c: hsl(11 60% 42%)"></span></div><span class="num">0%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 17%; --c: hsl(32 60% 42%)"></span></div><span class="num">17%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 94%; --c: hsl(132 60% 42%)"></span></div><span class="num">94%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 84%; --c: hsl(119 60% 42%)"></span></div><span class="num">84%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 22%; --c: hsl(38 60% 42%)"></span></div><span class="num">22%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 4%; --c: hsl(15 60% 42%)"></span></div><span class="num">4%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 45%; --c: hsl(68 60% 42%)"></span></div><span class="num">45%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+    </tbody></table>
+
+    
+    <details><summary>Pairwise similarity in every vector space</summary>
+      <table>
+        <thead><tr><th>Pair</th><th class="num">Fused</th><th class="num">semantic</th><th class="num">keywords</th><th class="num">entities</th><th class="num">phrasing</th><th class="num">word choice</th><th class="num">framing</th><th class="num">style</th><th class="num">tone</th></tr></thead>
+        <tbody>
+        
+          <tr><td>Coastal Dispatch ↔ Summit Daily Post</td><td class="num">100%</td>
+          <td class="num">0.36</td><td class="num">0.29</td><td class="num">0.41</td><td class="num">0.10</td><td class="num">0.06</td><td class="num">0.93</td><td class="num">0.64</td><td class="num">1.00</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Summit Daily Post</td><td class="num">100%</td>
+          <td class="num">0.99</td><td class="num">0.43</td><td class="num">0.29</td><td class="num">0.28</td><td class="num">0.34</td><td class="num">0.99</td><td class="num">0.76</td><td class="num">0.54</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Coastal Dispatch</td><td class="num">96%</td>
+          <td class="num">0.35</td><td class="num">0.28</td><td class="num">0.21</td><td class="num">0.16</td><td class="num">0.06</td><td class="num">0.93</td><td class="num">0.81</td><td class="num">0.54</td></tr>
+        
+          <tr><td>Summit Daily Post ↔ The Evening Bugle</td><td class="num">90%</td>
+          <td class="num">0.26</td><td class="num">0.17</td><td class="num">0.22</td><td class="num">0.04</td><td class="num">0.00</td><td class="num">0.65</td><td class="num">0.11</td><td class="num">0.43</td></tr>
+        
+          <tr><td>Coastal Dispatch ↔ The Evening Bugle</td><td class="num">90%</td>
+          <td class="num">0.23</td><td class="num">0.21</td><td class="num">0.37</td><td class="num">0.03</td><td class="num">0.00</td><td class="num">0.79</td><td class="num">0.13</td><td class="num">0.43</td></tr>
+        
+          <tr><td>Meridian Wire ↔ The Evening Bugle</td><td class="num">69%</td>
+          <td class="num">0.18</td><td class="num">0.15</td><td class="num">0.17</td><td class="num">0.03</td><td class="num">0.00</td><td class="num">0.66</td><td class="num">0.13</td><td class="num">0.23</td></tr>
+        
+        </tbody>
+      </table>
+    </details>
+    
+  </section>
+  
+  
+  <section class="panel story" id="story-3">
+    <div class="story-head">
+      <div>
+        <h3>Story 3: About 400 people cross into Veloria at Tessin border point, ministry says</h3>
+        <div class="meta">4 outlets · 4 articles · grouping confidence 88%</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:8px"><span class="chip">tessin</span><span class="chip">border</span><span class="chip">ministry</span><span class="chip">arland</span><span class="chip">crossing</span><span class="chip">migrants</span></div>
+
+    <h4>Vector agreement</h4>
+    <div class="chips">
+      <span class="chip" title="share of article pairs this vector space matched">semantic <b>83%</b></span><span class="chip" title="share of article pairs this vector space matched">keywords <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">entities <b>100%</b></span><span class="chip" title="share of article pairs this vector space matched">phrasing <b>100%</b></span>
+      <span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">word choice similarity <b>18%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">framing similarity <b>63%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">style similarity <b>73%</b></span><span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">tone similarity <b>85%</b></span>
+    </div>
+
+    <div class="best">
+      <b>Most reliable coverage:</b> <span class="score" style="--c: hsl(116 60% 42%)">81.2</span>
+      Meridian Wire — <a href="https://example.com/meridian-wire/tessin-border-crossing-arrivals" target="_blank" rel="noopener">About 400 people cross into Veloria at Tessin border point, ministry says</a>
+    </div>
+
+    
+    
+    <h4>Word choice</h4>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Describing migration numbers</b> <span class="muted">· most outlets used “arrivals” · most neutral used: “arrivals”</span></div>
+        <p class="q">How did the outlet describe the number of people arriving?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.0 · valence 0.2 · certainty 0.0">exodus</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.6"><span style="width: 60%; --c: hsl(60 59% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">arrivals<small>×2</small></span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.0"><span style="width: 0%; --c: hsl(150 35% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(22 69% 45%)" title="charge 0.85 · agency 0.0 · valence -0.7 · certainty 0.0">flood<small>×2</small></span><span class="pill" style="--c: hsl(0 75% 45%)" title="charge 1.0 · agency 0.0 · valence -1.0 · certainty 0.0">invasion</span>
+                <span class="muted" style="font-size:12px">headline: flood, invasion</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.9"><span style="width: 90%; --c: hsl(15 71% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">The Evening Bugle</td>
+              <td><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.0 · valence -0.3 · certainty 0.0">border crisis<small>×2</small></span><span class="pill" style="--c: hsl(75 55% 45%)" title="charge 0.5 · agency 0.0 · valence -0.4 · certainty 0.0">surge<small>×2</small></span>
+                <span class="muted" style="font-size:12px">headline: border crisis, surge</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.55"><span style="width: 55%; --c: hsl(68 57% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note sympathetic">Lakeview Ledger&#39;s wording casts the people involved more sympathetically (exodus).</div><div class="note softer">Meridian Wire used calmer words (arrivals) than the other outlets (who mostly used &#39;flood&#39;).</div><div class="note more_charged">Northgate Herald used more charged words (invasion, flood) than the other outlets (who mostly used &#39;arrivals&#39;).</div><div class="note hostile">Northgate Herald&#39;s wording casts the people involved more negatively (invasion, flood).</div>
+      </div>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Naming migrants</b> <span class="muted">· most outlets used “refugee” · most neutral used: “asylum seeker”</span></div>
+        <p class="q">What did the outlet call the people crossing borders?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(120 43% 45%)" title="charge 0.2 · agency 0.0 · valence 0.4 · certainty 0.0">refugee<small>×3</small></span><span class="pill" style="--c: hsl(105 47% 45%)" title="charge 0.3 · agency 0.0 · valence 0.4 · certainty 0.0">newcomer</span>
+                <span class="muted" style="font-size:12px">headline: refugee</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.225"><span style="width: 22%; --c: hsl(116 44% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(135 39% 45%)" title="charge 0.1 · agency 0.0 · valence 0.3 · certainty 0.0">asylum seeker</span><span class="pill" style="--c: hsl(120 43% 45%)" title="charge 0.2 · agency 0.0 · valence 0.4 · certainty 0.0">refugee</span><span class="pill" style="--c: hsl(135 39% 45%)" title="charge 0.1 · agency 0.0 · valence 0.0 · certainty 0.0">migrant</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.133"><span style="width: 13%; --c: hsl(130 40% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(60 59% 45%)" title="charge 0.6 · agency 0.0 · valence -0.6 · certainty 0.0">illegal immigrant<small>×2</small></span><span class="pill" style="--c: hsl(15 71% 45%)" title="charge 0.9 · agency 0.0 · valence -0.9 · certainty 0.0">illegal alien</span>
+                <span class="muted" style="font-size:12px">headline: illegal immigrant</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.7"><span style="width: 70%; --c: hsl(45 63% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">The Evening Bugle</td>
+              <td><span class="pill" style="--c: hsl(135 39% 45%)" title="charge 0.1 · agency 0.0 · valence 0.0 · certainty 0.0">migrant<small>×3</small></span><span class="pill" style="--c: hsl(120 43% 45%)" title="charge 0.2 · agency 0.0 · valence 0.4 · certainty 0.0">refugee</span>
+                <span class="muted" style="font-size:12px">headline: migrant</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.125"><span style="width: 12%; --c: hsl(131 40% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        <div class="note more_charged">Northgate Herald used more charged words (illegal alien, illegal immigrant) than the other outlets (who mostly used &#39;refugee&#39;).</div><div class="note hostile">Northgate Herald&#39;s wording casts the people involved more negatively (illegal alien, illegal immigrant).</div>
+      </div>
+    
+      <div style="margin: 10px 0 16px">
+        <div><b>Reporting what people said</b> <span class="muted">· most outlets used “say” · most neutral used: “say”</span></div>
+        <p class="q">Which verb did the outlet use to report a statement?</p>
+        <table>
+          <tbody>
+          
+            <tr>
+              <td style="width: 180px">Lakeview Ledger</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">say<small>×4</small></span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.0"><span style="width: 0%; --c: hsl(150 35% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Meridian Wire</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">say<small>×6</small></span>
+                <span class="muted" style="font-size:12px">headline: say</span>
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.0"><span style="width: 0%; --c: hsl(150 35% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">Northgate Herald</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">say<small>×2</small></span><span class="pill" style="--c: hsl(75 55% 45%)" title="charge 0.5 · agency 0.0 · valence 0.0 · certainty 0.7">admit</span><span class="pill" style="--c: hsl(98 49% 45%)" title="charge 0.35 · agency 0.0 · valence 0.0 · certainty -0.5">claim</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.212"><span style="width: 21%; --c: hsl(118 43% 45%)"></span></div></td>
+              
+            </tr>
+          
+            <tr>
+              <td style="width: 180px">The Evening Bugle</td>
+              <td><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">say<small>×2</small></span><span class="pill" style="--c: hsl(150 35% 45%)" title="charge 0.0 · agency 0.0 · valence 0.0 · certainty 0.0">according to</span><span class="pill" style="--c: hsl(90 51% 45%)" title="charge 0.4 · agency 0.0 · valence 0.0 · certainty -0.3">insist</span>
+                
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge 0.1"><span style="width: 10%; --c: hsl(135 39% 45%)"></span></div></td>
+              
+            </tr>
+          
+          </tbody>
+        </table>
+        
+      </div>
+    
+    
+    <p class="meta">Outlets agreed on: naming the violent event (“fighting”).</p>
+    
+
+    <div class="grid2">
+      <div>
+        <h4>Names most outlets reported</h4>
+        <div class="chips"><span class="chip">arland</span><span class="chip">lena varga</span><span class="chip">tessin</span><span class="chip">interior ministry</span><span class="chip">veloria</span><span class="chip">regional refugee council</span><span class="chip">ministry</span></div>
+      </div>
+      <div>
+        <h4>Figures</h4>
+        
+        <table><tbody>
+          
+          <tr><td>people crossed</td>
+              <td><b>400</b> <span class="muted">(Lakeview Ledger, Meridian Wire, Northgate Herald)</span>
+                  <div class="reason minus">The Evening Bugle: 600</div></td></tr>
+          
+        </tbody></table>
+        
+      </div>
+    </div>
+
+    <h4>Coverage ranked by reliability</h4>
+    <table><tbody>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(116 60% 42%)">81.2</span></td>
+        <td>
+          <b>Meridian Wire</b> — <a href="https://example.com/meridian-wire/tessin-border-crossing-arrivals" target="_blank" rel="noopener">About 400 people cross into Veloria at Tessin border point, ministry says</a>
+          <div class="meta">105 words · 2026-12-07 11:30 UTC · Ana Whitlock · confidence 70%</div>
+          <div class="reason plus">+ Mostly neutral word choices.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason plus">+ 73% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason plus">+ States what it could not verify or who declined to comment.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 100%; --c: hsl(139 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 84%; --c: hsl(120 60% 42%)"></span></div><span class="num">84%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 91%; --c: hsl(128 60% 42%)"></span></div><span class="num">91%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 83%; --c: hsl(117 60% 42%)"></span></div><span class="num">83%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(103 60% 42%)">71.2</span></td>
+        <td>
+          <b>Lakeview Ledger</b> — <a href="https://example.com/lakeview-ledger/refugees-seek-safety-tessin" target="_blank" rel="noopener">Desperate refugees seek safety at Tessin crossing</a>
+          <div class="meta">84 words · 2026-12-07 12:15 UTC · Priya Saldanha · confidence 56%</div>
+          <div class="reason minus">- Charged wording: &#39;exodus&#39;.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason plus">+ 89% of its names and figures also appear in other outlets&#39; coverage.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 99%; --c: hsl(139 60% 42%)"></span></div><span class="num">99%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 70%; --c: hsl(101 60% 42%)"></span></div><span class="num">70%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 80%; --c: hsl(114 60% 42%)"></span></div><span class="num">80%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 86%; --c: hsl(122 60% 42%)"></span></div><span class="num">86%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 98%; --c: hsl(138 60% 42%)"></span></div><span class="num">98%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(83 60% 42%)">56.0</span></td>
+        <td>
+          <b>Northgate Herald</b> — <a href="https://example.com/northgate-herald/illegal-migrants-flood-tessin" target="_blank" rel="noopener">Illegal migrants flood across Tessin border in latest invasion</a>
+          <div class="meta">85 words · 2026-12-07 13:00 UTC · T. Brandvold · confidence 57%</div>
+          <div class="reason minus">- Charged wording: &#39;flood&#39;, &#39;flood of&#39;, &#39;illegal aliens&#39;, &#39;illegal migrants&#39;, &#39;invasion&#39;.</div><div class="reason minus">- Naming migrants: used &#39;illegal immigrant&#39;, &#39;illegal alien&#39; - more charged than other outlets, who mostly used &#39;refugee&#39;.</div><div class="reason minus">- Describing migration numbers: used &#39;flood&#39;, &#39;invasion&#39; - more charged than other outlets, who mostly used &#39;arrivals&#39;.</div><div class="reason plus">+ 100% of its names and figures also appear in other outlets&#39; coverage.</div><div class="reason minus">- Headline is more charged than the article body.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 86%; --c: hsl(122 60% 42%)"></span></div><span class="num">86%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 12%; --c: hsl(25 60% 42%)"></span></div><span class="num">12%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 26%; --c: hsl(44 60% 42%)"></span></div><span class="num">26%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 75%; --c: hsl(107 60% 42%)"></span></div><span class="num">75%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 43%; --c: hsl(65 60% 42%)"></span></div><span class="num">43%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 65%; --c: hsl(94 60% 42%)"></span></div><span class="num">65%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: hsl(80 60% 42%)">54.1</span></td>
+        <td>
+          <b>The Evening Bugle</b> — <a href="https://example.com/evening-bugle/border-crisis-tessin" target="_blank" rel="noopener">BORDER CRISIS: 600 migrants surge across Tessin crossing</a>
+          <div class="meta">71 words · 2026-12-07 15:40 UTC · confidence 47%</div>
+          <div class="reason minus">- Relies on anonymous sources.</div><div class="reason minus">- Charged wording: &#39;border crisis&#39;.</div><div class="reason plus">+ Word choices in line with other outlets covering the story.</div><div class="reason minus">- Reports 600 (people crossed) where 3 other outlets report 400.</div>
+          <details><summary>Score breakdown</summary>
+            
+            <div class="comp"><span>Sourcing</span><div class="bar"><span style="width: 58%; --c: hsl(86 60% 42%)"></span></div><span class="num">58%</span></div>
+            
+            <div class="comp"><span>Neutral language</span><div class="bar"><span style="width: 16%; --c: hsl(31 60% 42%)"></span></div><span class="num">16%</span></div>
+            
+            <div class="comp"><span>Framing vs. other outlets</span><div class="bar"><span style="width: 77%; --c: hsl(111 60% 42%)"></span></div><span class="num">77%</span></div>
+            
+            <div class="comp"><span>Corroboration</span><div class="bar"><span style="width: 70%; --c: hsl(102 60% 42%)"></span></div><span class="num">70%</span></div>
+            
+            <div class="comp"><span>Specificity</span><div class="bar"><span style="width: 81%; --c: hsl(115 60% 42%)"></span></div><span class="num">81%</span></div>
+            
+            <div class="comp"><span>Headline fidelity</span><div class="bar"><span style="width: 44%; --c: hsl(67 60% 42%)"></span></div><span class="num">44%</span></div>
+            
+            <div class="comp"><span>Objectivity</span><div class="bar"><span style="width: 100%; --c: hsl(140 60% 42%)"></span></div><span class="num">100%</span></div>
+            
+            <div class="comp"><span>Transparency</span><div class="bar"><span style="width: 45%; --c: hsl(68 60% 42%)"></span></div><span class="num">45%</span></div>
+            
+          </details>
+        </td>
+      </tr>
+    
+    </tbody></table>
+
+    
+    <details><summary>Pairwise similarity in every vector space</summary>
+      <table>
+        <thead><tr><th>Pair</th><th class="num">Fused</th><th class="num">semantic</th><th class="num">keywords</th><th class="num">entities</th><th class="num">phrasing</th><th class="num">word choice</th><th class="num">framing</th><th class="num">style</th><th class="num">tone</th></tr></thead>
+        <tbody>
+        
+          <tr><td>Meridian Wire ↔ Lakeview Ledger</td><td class="num">100%</td>
+          <td class="num">0.34</td><td class="num">0.34</td><td class="num">0.80</td><td class="num">0.17</td><td class="num">0.43</td><td class="num">0.95</td><td class="num">0.76</td><td class="num">0.99</td></tr>
+        
+          <tr><td>Meridian Wire ↔ The Evening Bugle</td><td class="num">91%</td>
+          <td class="num">0.20</td><td class="num">0.21</td><td class="num">0.49</td><td class="num">0.05</td><td class="num">0.31</td><td class="num">0.65</td><td class="num">0.83</td><td class="num">0.99</td></tr>
+        
+          <tr><td>Northgate Herald ↔ The Evening Bugle</td><td class="num">90%</td>
+          <td class="num">0.20</td><td class="num">0.21</td><td class="num">0.54</td><td class="num">0.04</td><td class="num">0.03</td><td class="num">0.56</td><td class="num">0.74</td><td class="num">0.67</td></tr>
+        
+          <tr><td>Lakeview Ledger ↔ The Evening Bugle</td><td class="num">86%</td>
+          <td class="num">0.18</td><td class="num">0.19</td><td class="num">0.55</td><td class="num">0.04</td><td class="num">0.21</td><td class="num">0.63</td><td class="num">0.65</td><td class="num">1.00</td></tr>
+        
+          <tr><td>Meridian Wire ↔ Northgate Herald</td><td class="num">86%</td>
+          <td class="num">0.20</td><td class="num">0.19</td><td class="num">0.77</td><td class="num">0.03</td><td class="num">0.07</td><td class="num">0.51</td><td class="num">0.66</td><td class="num">0.74</td></tr>
+        
+          <tr><td>Northgate Herald ↔ Lakeview Ledger</td><td class="num">75%</td>
+          <td class="num">0.15</td><td class="num">0.15</td><td class="num">0.83</td><td class="num">0.05</td><td class="num">0.06</td><td class="num">0.49</td><td class="num">0.76</td><td class="num">0.69</td></tr>
+        
+        </tbody>
+      </table>
+    </details>
+    
+  </section>
+  
+
+  
+  
+  <h2>Covered by one outlet only</h2>
+  <div class="panel">
+    <details><summary>2 stories</summary>
+    <table><tbody>
+      
+      <tr><td style="width:58px"><span class="score" style="--c: hsl(98 60% 42%)">68.0</span></td>
+          <td><b>Coastal Dispatch</b> — <a href="https://example.com/coastal-dispatch/mariners-win-regional-final" target="_blank" rel="noopener">Port Calder Mariners win regional final 3-1</a></td></tr>
+      
+      <tr><td style="width:58px"><span class="score" style="--c: hsl(99 60% 42%)">68.3</span></td>
+          <td><b>Summit Daily Post</b> — <a href="https://example.com/summit-daily-post/storm-north-coast" target="_blank" rel="noopener">Storm expected to bring heavy rain to Veloria&#39;s north coast</a></td></tr>
+      
+    </tbody></table>
+    </details>
+  </div>
+  
+
+  <h2>Method</h2>
+  <div class="panel">
+    <div class="grid2">
+      <div>
+        <h4>Vector spaces</h4>
+        <table><tbody>
+        <tr><td><b>semantic</b><div class="meta">grouping · weight 0.4</div></td><td>AI embedding of headline + lead: what the story means<div class="meta">LSA (14 dims)</div></td></tr><tr><td><b>keywords</b><div class="meta">grouping · weight 0.25</div></td><td>TF-IDF keyword and two-word-phrase overlap<div class="meta">tf-idf 1-2 grams</div></td></tr><tr><td><b>entities</b><div class="meta">grouping · weight 0.25</div></td><td>Named people, places, organizations and figures<div class="meta">tf-idf over entities</div></td></tr><tr><td><b>phrasing</b><div class="meta">grouping · weight 0.1</div></td><td>Shared exact three-word phrases (wire copy, shared quotes)<div class="meta">word 3-gram shingles</div></td></tr><tr><td><b>word choice</b><div class="meta">framing</div></td><td>Which synonym was chosen (died / killed / murdered ...)<div class="meta">lexicon term counts</div></td></tr><tr><td><b>framing</b><div class="meta">framing</div></td><td>Charge, agency, valence and certainty of word choices + hedging and passive voice<div class="meta">lexicon dimensions</div></td></tr><tr><td><b>style</b><div class="meta">framing</div></td><td>Sentence length, quoting, figures, opinion markers<div class="meta">stylometry</div></td></tr><tr><td><b>tone</b><div class="meta">framing</div></td><td>Positive / negative language outside quotes<div class="meta">tone lexicon</div></td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h4>Reliability score</h4>
+        <table><tbody>
+        <tr><td>Sourcing</td><td class="num">18%</td></tr><tr><td>Neutral language</td><td class="num">20%</td></tr><tr><td>Framing vs. other outlets</td><td class="num">14%</td></tr><tr><td>Corroboration</td><td class="num">16%</td></tr><tr><td>Specificity</td><td class="num">10%</td></tr><tr><td>Headline fidelity</td><td class="num">8%</td></tr><tr><td>Objectivity</td><td class="num">9%</td></tr><tr><td>Transparency</td><td class="num">5%</td></tr>
+        </tbody></table>
+        <p class="meta">Short articles (feed summaries) are pulled toward 50 because there is less text to judge. Framing and corroboration only apply when another outlet covered the same story.</p>
+      </div>
+    </div>
+    <p class="meta">These scores describe how a piece of reporting is written - sourcing, wording, agreement with other outlets - not whether its claims are true. A low score is a reason to read more carefully, not proof of bias or error.</p>
+  </div>
+
+  <footer>AI News Scraper &amp; Reliability Analyzer v1.0.0</footer>
+</main>
+</body>
+</html>

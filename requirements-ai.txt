@@ -1,0 +1,8 @@
+# Optional extras. Without these the analyzer still runs, using LSA vectors
+# and its built-in text extraction.
+#
+# AI sentence embeddings for the "semantic" vector space (all-MiniLM-L6-v2).
+# On GitHub Actions the workflow installs the CPU-only build of torch first.
+sentence-transformers>=3.0
+# Better article-body extraction from news pages.
+trafilatura>=1.12

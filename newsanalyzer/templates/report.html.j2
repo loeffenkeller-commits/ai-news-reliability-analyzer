@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ r.title }}</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1f23; --muted: #5f6570; --line: #e3e3df;
+    --accent: #2f5d8a; --accent-soft: #e8eef5; --good: #2e7d4f; --bad: #b3412e; --chip: #eef0f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171a; --panel: #1d2024; --ink: #e8e9eb; --muted: #9aa1ab; --line: #2e3238;
+            --accent: #7fb0e0; --accent-soft: #1f2a36; --good: #6cc391; --bad: #ec8a76; --chip: #262a30; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+  a { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+  .chip b { font-weight: 600; }
+  .pill { display: inline-block; border-radius: 6px; padding: 1px 8px; margin: 2px 3px 2px 0; font-size: 13px;
+          color: #fff; background: var(--c); white-space: nowrap; }
+  .pill small { opacity: .85; margin-left: 3px; }
+  .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .step .n { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .step .t { font-weight: 600; margin: 2px 0 4px; }
+  .step p { margin: 0; font-size: 13px; color: var(--muted); }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 40%; color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) { .pipeline { grid-template-columns: 1fr 1fr; } .step::after { display: none; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+       border-bottom: 1px solid var(--line); padding: 8px 8px; }
+  td { border-bottom: 1px solid var(--line); padding: 8px 8px; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: var(--chip); border-radius: 4px; overflow: hidden; min-width: 70px; }
+  .bar > span { display: block; height: 100%; background: var(--c, var(--accent)); }
+  .score { display: inline-block; min-width: 46px; text-align: center; font-weight: 700; color: #fff; border-radius: 6px;
+           padding: 2px 6px; background: var(--c); font-variant-numeric: tabular-nums; }
+  .story { margin: 0 0 22px; }
+  .story-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .best { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .note { font-size: 13.5px; margin: 4px 0; padding-left: 14px; position: relative; }
+  .note::before { content: "•"; position: absolute; left: 2px; color: var(--muted); }
+  .note.more_charged::before, .note.hostile::before { color: var(--bad); }
+  .note.softer::before, .note.agentless::before { color: #c78a1c; }
+  .note.sympathetic::before { color: #6f6bd1; }
+  .reason { font-size: 13px; margin: 2px 0; }
+  .reason.plus { color: var(--good); } .reason.minus { color: var(--bad); }
+  details > summary { cursor: pointer; color: var(--accent); font-size: 13.5px; margin-top: 10px; }
+  .comp { display: grid; grid-template-columns: 170px 1fr 44px; gap: 6px 10px; align-items: center; font-size: 13px; margin: 8px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  .grad { width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, hsl(150 35% 45%), hsl(75 55% 45%), hsl(0 75% 45%)); }
+  .muted { color: var(--muted); }
+  .q { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  footer { margin-top: 50px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ r.title }}</h1>
+  <p class="sub">Compares stories across news organizations and scores source reliability{% if r.topic %} · topic: <b>{{ r.topic }}</b>{% endif %}</p>
+  <div class="chips">
+    <span class="chip"><b>{{ r.counts.articles }}</b> articles</span>
+    <span class="chip"><b>{{ r.counts.outlets }}</b> outlets</span>
+    <span class="chip"><b>{{ r.counts.stories }}</b> stories covered by 2+ outlets</span>
+    <span class="chip"><b>{{ r.counts.full_text }}</b> with full text</span>
+    {% for v in r.vector_spaces if v.name == 'semantic' %}<span class="chip">semantic vectors: <b>{{ v.backend }}</b></span>{% endfor %}
+    <span class="chip">generated {{ r.generated_at }}</span>
+  </div>
+
+  <h2>How a topic moves through the analyzer</h2>
+  <div class="pipeline">
+    <div class="step"><div class="n">1</div><div class="t">Scrape</div><p>RSS feeds from {{ r.counts.outlets }} outlets, full article text where robots.txt allows.</p></div>
+    <div class="step"><div class="n">2</div><div class="t">Vectorize</div><p>{{ r.vector_spaces|length }} vector spaces: {% for v in r.vector_spaces %}{{ v.name }}{% if not loop.last %}, {% endif %}{% endfor %}.</p></div>
+    <div class="step"><div class="n">3</div><div class="t">Group stories</div><p>Semantic, keyword, entity and phrasing vectors vote; articles group only when they agree.</p></div>
+    <div class="step"><div class="n">4</div><div class="t">Compare word choice</div><p>Died vs killed vs murdered, protesters vs rioters, migrants vs illegal aliens…</p></div>
+    <div class="step"><div class="n">5</div><div class="t">Score reliability</div><p>Sourcing, neutral language, corroboration, framing vs other outlets and more.</p></div>
+  </div>
+
+  <h2>Outlets</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>#</th><th>Outlet</th><th class="num">Score</th><th>Sourcing</th><th>Neutral language</th><th>Corroboration</th><th class="num">Articles</th><th class="num">Loaded words / 100</th><th>Most-used charged words</th></tr></thead>
+      <tbody>
+      {% for o in r.outlets %}
+        <tr>
+          <td class="muted">{{ loop.index }}</td>
+          <td><b>{{ o.outlet }}</b>{% if o.prior is not none %} <span class="muted">(prior {{ o.prior }})</span>{% endif %}</td>
+          <td class="num"><span class="score" style="--c: {{ o.score|score_color }}">{{ o.score }}</span></td>
+          {% for k in ['sourcing', 'neutral_language', 'corroboration'] %}
+          <td>{% if k in o.components %}<div class="bar" title="{{ o.components[k]|pct }}"><span style="width: {{ o.components[k]|pct }}"></span></div>{% else %}<span class="muted">–</span>{% endif %}</td>
+          {% endfor %}
+          <td class="num">{{ o.articles }}{% if o.full_text_share < 1 %} <span class="muted">({{ o.full_text_share|pct }} full)</span>{% endif %}</td>
+          <td class="num">{{ '%.2f'|format(o.loaded_per_100w) }}</td>
+          <td>{% for t in o.top_charged_terms %}<span class="chip">{{ t }}</span> {% endfor %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Stories covered by more than one outlet</h2>
+  <div class="legend"><span>word charge:</span><span>neutral</span><span class="grad"></span><span>loaded</span></div>
+  <p class="meta">Each story is a group of articles that the semantic, keyword, entity and phrasing vectors agree describe the same event. Words inside direct quotes are not counted - they are the speaker's choice, not the outlet's.</p>
+
+  {% for s in r.stories if s.multi_outlet %}
+  {% set best = r.articles[s.most_reliable] %}
+  <section class="panel story" id="story-{{ s.id }}">
+    <div class="story-head">
+      <div>
+        <h3>Story {{ s.id }}: {{ s.headline }}</h3>
+        <div class="meta">{{ s.outlets|length }} outlets · {{ s.n_articles }} articles · grouping confidence {{ s.confidence|pct }}</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:8px">{% for k in s.keywords %}<span class="chip">{{ k }}</span>{% endfor %}</div>
+
+    <h4>Vector agreement</h4>
+    <div class="chips">
+      {% for name, v in s.agreement.items() %}<span class="chip" title="share of article pairs this vector space matched">{{ name }} <b>{{ v|pct }}</b></span>{% endfor %}
+      {% for name in ['word_choice', 'framing', 'style', 'tone'] %}{% if name in s.cohesion %}<span class="chip" title="how alike the outlets wrote it (mean pairwise similarity)">{{ name|replace('_', ' ') }} similarity <b>{{ s.cohesion[name]|pct }}</b></span>{% endif %}{% endfor %}
+    </div>
+
+    <div class="best">
+      <b>Most reliable coverage:</b> <span class="score" style="--c: {{ best.reliability.score|score_color }}">{{ best.reliability.score }}</span>
+      {{ best.outlet }} — <a href="{{ best.url }}" target="_blank" rel="noopener">{{ best.title }}</a>
+    </div>
+
+    {% set cmp = s.comparison %}
+    {% if cmp.axes %}
+    <h4>Word choice</h4>
+    {% for ax in cmp.axes if ax.spread >= 0.15 or ax.notes %}
+      <div style="margin: 10px 0 16px">
+        <div><b>{{ ax.label }}</b> <span class="muted">· most outlets used “{{ ax.consensus_term }}” · most neutral used: “{{ ax.neutral_term }}”</span></div>
+        <p class="q">{{ ax.question }}</p>
+        <table>
+          <tbody>
+          {% for outlet, row in ax.rows.items() %}
+            <tr>
+              <td style="width: 180px">{{ outlet }}</td>
+              <td>{% for term, n in row.terms.items() %}{% set sc = terms[ax.axis ~ ':' ~ term] %}<span class="pill" style="--c: {{ sc.charge|charge_color }}" title="charge {{ sc.charge }} · agency {{ sc.agency }} · valence {{ sc.valence }} · certainty {{ sc.certainty }}">{{ term }}{% if n > 1 %}<small>×{{ n }}</small>{% endif %}</span>{% endfor %}
+                {% if row.headline_terms %}<span class="muted" style="font-size:12px">headline: {{ row.headline_terms|join(', ') }}</span>{% endif %}
+              </td>
+              <td style="width: 120px"><div class="bar" title="average charge {{ row.mean_charge }}"><span style="width: {{ row.mean_charge|pct }}; --c: {{ row.mean_charge|charge_color }}"></span></div></td>
+              {% if row.structural_agency is defined and row.structural_agency is not none %}
+              <td style="width: 170px" class="muted" title="+1 actor named in active voice, -1 no actor named">{% if row.structural_agency <= -0.5 %}no actor named{% elif row.structural_agency >= 0.5 %}actor named (active voice){% else %}mixed / passive{% endif %}</td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% for n in ax.notes %}<div class="note {{ n.kind }}">{{ n.text }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    {% set quiet = cmp.axes|selectattr('spread', 'lt', 0.15)|rejectattr('notes')|list %}
+    {% if quiet %}<p class="meta">Outlets agreed on: {% for ax in quiet %}{{ ax.label|lower }} (“{{ ax.consensus_term }}”){% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+    {% endif %}
+
+    <div class="grid2">
+      <div>
+        <h4>Names most outlets reported</h4>
+        <div class="chips">{% for e in cmp.consensus_entities %}<span class="chip">{{ e }}</span>{% else %}<span class="muted">none found</span>{% endfor %}</div>
+      </div>
+      <div>
+        <h4>Figures</h4>
+        {% if cmp.figures %}
+        <table><tbody>
+          {% for f in cmp.figures %}
+          <tr><td>{{ f.figure }}</td>
+              <td>{% if f.consensus is not none %}<b>{{ '%g'|format(f.consensus) }}</b> <span class="muted">({{ f.agree|join(', ') }})</span>{% endif %}
+                  {% for o, vals in f.differ.items() %}<div class="reason minus">{{ o }}: {{ vals|map('num')|join(', ') }}</div>{% endfor %}</td></tr>
+          {% endfor %}
+        </tbody></table>
+        {% else %}<span class="muted">No comparable figures (death tolls, injuries, arrests, crowd sizes…)</span>{% endif %}
+      </div>
+    </div>
+
+    <h4>Coverage ranked by reliability</h4>
+    <table><tbody>
+    {% for i in s.articles %}{% set a = r.articles[i] %}
+      <tr>
+        <td style="width:58px"><span class="score" style="--c: {{ a.reliability.score|score_color }}">{{ a.reliability.score }}</span></td>
+        <td>
+          <b>{{ a.outlet }}</b> — <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>
+          <div class="meta">{{ a.words }} words{% if not a.full_text %} (feed summary only){% endif %}{% if a.published %} · {{ a.published[:16]|replace('T', ' ') }} UTC{% endif %}{% if a.authors %} · {{ a.authors|join(', ') }}{% endif %} · confidence {{ a.reliability.confidence|pct }}</div>
+          {% for rs in a.reliability.reasons %}<div class="reason {{ 'plus' if rs.sign == '+' else 'minus' }}">{{ rs.sign }} {{ rs.text }}</div>{% endfor %}
+          <details><summary>Score breakdown</summary>
+            {% for k, v in a.reliability.components.items() %}
+            <div class="comp"><span>{{ r.component_labels[k] }}</span><div class="bar"><span style="width: {{ v|pct }}; --c: {{ (100 * v)|score_color }}"></span></div><span class="num">{{ v|pct }}</span></div>
+            {% endfor %}
+          </details>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody></table>
+
+    {% if s.pairs %}
+    <details><summary>Pairwise similarity in every vector space</summary>
+      <table>
+        <thead><tr><th>Pair</th><th class="num">Fused</th>{% for v in r.vector_spaces %}<th class="num">{{ v.name|replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for p in s.pairs %}
+          <tr><td>{{ r.articles[p.a].outlet }} ↔ {{ r.articles[p.b].outlet }}</td><td class="num">{{ p.fused|pct }}</td>
+          {% for v in r.vector_spaces %}<td class="num">{{ '%.2f'|format(p.similarity[v.name]) }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </details>
+    {% endif %}
+  </section>
+  {% else %}
+  <p class="panel muted">No story was covered by more than one outlet in this run.</p>
+  {% endfor %}
+
+  {% set singles = r.stories|rejectattr('multi_outlet')|list %}
+  {% if singles %}
+  <h2>Covered by one outlet only</h2>
+  <div class="panel">
+    <details><summary>{{ singles|length }} stories</summary>
+    <table><tbody>
+      {% for s in singles %}{% for i in s.articles %}{% set a = r.articles[i] %}
+      <tr><td style="width:58px"><span class="score" style="--c: {{ a.reliability.score|score_color }}">{{ a.reliability.score }}</span></td>
+          <td><b>{{ a.outlet }}</b> — <a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a></td></tr>
+      {% endfor %}{% endfor %}
+    </tbody></table>
+    </details>
+  </div>
+  {% endif %}
+
+  <h2>Method</h2>
+  <div class="panel">
+    <div class="grid2">
+      <div>
+        <h4>Vector spaces</h4>
+        <table><tbody>
+        {% for v in r.vector_spaces %}<tr><td><b>{{ v.name|replace('_', ' ') }}</b><div class="meta">{{ v.role }}{% if v.weight %} · weight {{ v.weight }}{% endif %}</div></td><td>{{ v.description }}<div class="meta">{{ v.backend }}</div></td></tr>{% endfor %}
+        </tbody></table>
+      </div>
+      <div>
+        <h4>Reliability score</h4>
+        <table><tbody>
+        {% for k, w in r.weights.items() %}<tr><td>{{ r.component_labels[k] }}</td><td class="num">{{ (100 * w)|round|int }}%</td></tr>{% endfor %}
+        </tbody></table>
+        <p class="meta">Short articles (feed summaries) are pulled toward 50 because there is less text to judge. Framing and corroboration only apply when another outlet covered the same story.</p>
+      </div>
+    </div>
+    <p class="meta">These scores describe how a piece of reporting is written - sourcing, wording, agreement with other outlets - not whether its claims are true. A low score is a reason to read more carefully, not proof of bias or error.</p>
+  </div>
+
+  <footer>AI News Scraper &amp; Reliability Analyzer v{{ r.version }}</footer>
+</main>
+</body>
+</html>

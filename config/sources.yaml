@@ -1,0 +1,116 @@
+# News outlets to compare.
+# ---------------------------------------------------------------------------
+# Each outlet has one or more RSS / Atom feeds. A broad mix of outlets makes
+# the comparison more useful: the analyzer can only compare word choices on
+# stories that at least two outlets covered.
+#
+#   name:     display name (also used to drop the outlet's own name from entity matching)
+#   feeds:    list of RSS / Atom URLs (RSS 2.0, RSS 1.0/RDF and Atom all work)
+#   enabled:  set to false to skip an outlet without deleting it
+#   prior:    OPTIONAL 0-100 score from an outside rating you trust. Only used when
+#             you run with --prior-weight > 0. Left empty on purpose so the default
+#             scores come only from the text of the articles.
+#
+# Feeds change over time. The run log lists any feed that failed, so you can
+# fix or disable it here.
+# ---------------------------------------------------------------------------
+
+sources:
+  - name: BBC News
+    feeds:
+      - https://feeds.bbci.co.uk/news/world/rss.xml
+      - https://feeds.bbci.co.uk/news/rss.xml
+
+  - name: NPR
+    feeds:
+      - https://feeds.npr.org/1001/rss.xml
+      - https://feeds.npr.org/1004/rss.xml
+
+  - name: The Guardian
+    feeds:
+      - https://www.theguardian.com/world/rss
+      - https://www.theguardian.com/us-news/rss
+
+  - name: Al Jazeera
+    feeds:
+      - https://www.aljazeera.com/xml/rss/all.xml
+
+  - name: The New York Times
+    feeds:
+      - https://rss.nytimes.com/services/xml/rss/nyt/World.xml
+      - https://rss.nytimes.com/services/xml/rss/nyt/US.xml
+
+  - name: CBS News
+    feeds:
+      - https://www.cbsnews.com/latest/rss/world
+      - https://www.cbsnews.com/latest/rss/us
+
+  - name: ABC News
+    feeds:
+      - https://abcnews.go.com/abcnews/internationalheadlines
+      - https://abcnews.go.com/abcnews/usheadlines
+
+  - name: NBC News
+    feeds:
+      - https://feeds.nbcnews.com/nbcnews/public/world
+      - https://feeds.nbcnews.com/nbcnews/public/news
+
+  - name: PBS NewsHour
+    feeds:
+      - https://www.pbs.org/newshour/feeds/rss/world
+      - https://www.pbs.org/newshour/feeds/rss/headlines
+
+  - name: Fox News
+    feeds:
+      - https://moxie.foxnews.com/google-publisher/world.xml
+      - https://moxie.foxnews.com/google-publisher/us.xml
+
+  - name: The Hill
+    feeds:
+      - https://thehill.com/news/feed/
+
+  - name: Washington Examiner
+    feeds:
+      - https://www.washingtonexaminer.com/feed/
+
+  - name: Daily Caller
+    feeds:
+      - https://dailycaller.com/feed/
+
+  - name: Breitbart
+    feeds:
+      - https://feeds.feedburner.com/breitbart
+
+  - name: New York Post
+    feeds:
+      - https://nypost.com/news/feed/
+
+  - name: HuffPost
+    feeds:
+      - https://www.huffpost.com/section/world-news/feed
+      - https://www.huffpost.com/section/politics/feed
+
+  - name: Vox
+    feeds:
+      - https://www.vox.com/rss/index.xml
+
+  - name: CNN
+    feeds:
+      - http://rss.cnn.com/rss/edition_world.rss
+      - http://rss.cnn.com/rss/cnn_us.rss
+
+  - name: DW
+    feeds:
+      - https://rss.dw.com/rdf/rss-en-world
+
+  - name: France 24
+    feeds:
+      - https://www.france24.com/en/rss
+
+  - name: Sky News
+    feeds:
+      - https://feeds.skynews.com/feeds/rss/world.xml
+
+  - name: The Independent
+    feeds:
+      - https://www.independent.co.uk/news/world/rss

@@ -1,0 +1,449 @@
+# Word-choice / framing lexicon
+# ---------------------------------------------------------------------------
+# Each AXIS is a group of words that can describe the SAME underlying thing,
+# but carry different connotations. "died", "killed", "murdered" and
+# "executed" can all describe the same deaths - the choice between them is
+# where an outlet's framing shows.
+#
+# Every term is scored on four dimensions (missing values default to 0):
+#   charge     0 .. 1   how emotionally loaded / intense the word is
+#   agency    -1 .. 1   -1 = no responsible actor implied ("died")
+#                       +1 = a deliberate, culpable actor implied ("murdered")
+#   valence   -1 .. 1   how the word casts the people it refers to
+#                       (-1 hostile / threatening, +1 sympathetic)
+#   certainty -1 .. 1   -1 casts doubt ("claimed"), +1 asserts as fact ("revealed")
+#
+# Matching options:
+#   kind: verb  -> the term is inflected automatically (kill/kills/killed/killing)
+#   kind: noun  -> plural is added automatically (rioter/rioters)
+#   kind: fixed -> matched exactly as written (multi-word phrases, adverbs)
+#   forms:      explicit list of surface forms (overrides automatic inflection)
+#   pattern:    a raw regular expression (for constructions like "left 3 dead")
+#   context:    the match only counts if one of these words is within `window` words
+#   exclude:    the match is ignored if one of these words is within `window` words
+#   intransitive: true -> the verb never names an actor (used for agency analysis)
+#
+# Edit freely - the analyzer reloads this file on every run.
+# ---------------------------------------------------------------------------
+
+window: 8
+
+axes:
+
+  death:
+    label: Describing deaths
+    question: How did the outlet describe people dying?
+    kind: verb
+    voice: true          # run active/passive/agentless analysis on these verbs
+    terms:
+      die:                {charge: 0.0, agency: -1.0, intransitive: true}
+      pass away:          {charge: 0.0, agency: -1.0, valence: 0.2, intransitive: true, forms: [passed away, pass away, passes away, passing away]}
+      lose their lives:   {charge: 0.1, agency: -1.0, valence: 0.2, intransitive: true, forms: [lost their lives, lose their lives, losing their lives, lost his life, lost her life, loses his life, loses her life]}
+      perish:             {charge: 0.2, agency: -0.8, valence: 0.1, intransitive: true}
+      found dead:         {charge: 0.2, agency: -0.6, kind: fixed}
+      left dead:          {charge: 0.1, agency: -0.8, pattern: "\\bleft\\s+(?:[\\w\\-]+\\s+){0,5}dead\\b"}
+      kill:               {charge: 0.3, agency: 0.3, exclude: [bill, deal, proposal, legislation, measure, idea, momentum, plan, project, feature, engine, time, process]}
+      fatally shoot:      {charge: 0.4, agency: 0.5, forms: [fatally shot, fatally shoots, fatally shooting]}
+      shot dead:          {charge: 0.5, agency: 0.6, kind: fixed}
+      shot and killed:    {charge: 0.5, agency: 0.6, kind: fixed}
+      gun down:           {charge: 0.7, agency: 0.7, forms: [gunned down, guns down, gunning down, gun down]}
+      slay:               {charge: 0.6, agency: 0.7, valence: 0.3, forms: [slain, slew, slay, slays, slaying]}
+      eliminate:          {charge: 0.4, agency: 0.8, valence: -0.5, context: [militant, militants, fighter, fighters, terrorist, terrorists, commander, commanders, target, targets, operative, operatives, gunman, gunmen]}
+      neutralize:         {charge: 0.3, agency: 0.6, valence: -0.6, forms: [neutralized, neutralised, neutralize, neutralise, neutralizing, neutralising]}
+      murder:             {charge: 0.8, agency: 1.0, valence: 0.5, certainty: 0.4}
+      execute:            {charge: 0.8, agency: 1.0, valence: 0.3, exclude: [order, orders, plan, plans, contract, contracts, warrant, warrants, strategy, agreement, deal, trade, trades, search, program, code, command, transaction, transactions, policy, vision, play, plays, maneuver]}
+      assassinate:        {charge: 0.7, agency: 1.0, valence: 0.3}
+      slaughter:          {charge: 0.95, agency: 1.0, valence: 0.6}
+      massacre:           {charge: 0.95, agency: 1.0, valence: 0.6}
+      butcher:            {charge: 1.0, agency: 1.0, valence: 0.6}
+      exterminate:        {charge: 1.0, agency: 1.0, valence: 0.6}
+      death:              {charge: 0.0, agency: -0.5, kind: noun}
+      fatality:           {charge: 0.0, agency: -0.6, forms: [fatality, fatalities]}
+      casualty:           {charge: 0.0, agency: -0.5, forms: [casualty, casualties]}
+      death toll:         {charge: 0.1, agency: -0.5, kind: noun}
+      bloodbath:          {charge: 0.95, agency: 0.6, valence: 0.4, kind: noun}
+      carnage:            {charge: 0.9, agency: 0.3, valence: 0.4, kind: fixed}
+      genocide:           {charge: 0.9, agency: 1.0, valence: 0.6, kind: noun}
+
+  violence_event:
+    label: Naming the violent event
+    question: What did the outlet call the event itself?
+    kind: noun
+    terms:
+      incident:           {charge: 0.0, agency: -0.6}
+      clash:              {charge: 0.2, agency: 0.0, forms: [clash, clashes, clashed]}
+      confrontation:      {charge: 0.25, agency: 0.0}
+      altercation:        {charge: 0.2, agency: -0.2}
+      fighting:           {charge: 0.3, agency: 0.0, kind: fixed}
+      violence:           {charge: 0.4, agency: -0.2, kind: fixed}
+      officer-involved shooting: {charge: 0.2, agency: -0.8, forms: [officer-involved shooting, officer-involved shootings, officer involved shooting]}
+      police shooting:    {charge: 0.3, agency: 0.3}
+      military operation: {charge: 0.0, agency: 0.3, valence: -0.2}
+      raid:               {charge: 0.4, agency: 0.6}
+      airstrike:          {charge: 0.3, agency: 0.5, forms: [airstrike, airstrikes, air strike, air strikes, drone strike, drone strikes, missile strike, missile strikes]}
+      shelling:           {charge: 0.5, agency: 0.7, kind: fixed}
+      bombing:            {charge: 0.5, agency: 0.8}
+      bombardment:        {charge: 0.6, agency: 0.8}
+      attack:             {charge: 0.5, agency: 0.7}
+      assault:            {charge: 0.6, agency: 0.8}
+      retaliation:        {charge: 0.4, agency: 0.5, kind: fixed}
+      crackdown:          {charge: 0.6, agency: 0.8, valence: 0.3}
+      onslaught:          {charge: 0.8, agency: 0.8, valence: 0.3}
+      rampage:            {charge: 0.85, agency: 0.9}
+      terror attack:      {charge: 0.8, agency: 0.9, forms: [terror attack, terror attacks, terrorist attack, terrorist attacks]}
+      atrocity:           {charge: 0.95, agency: 0.9, valence: 0.6, forms: [atrocity, atrocities]}
+      war crime:          {charge: 0.9, agency: 1.0, valence: 0.6}
+
+  armed_actor:
+    label: Naming armed groups
+    question: What did the outlet call the people doing the fighting?
+    kind: noun
+    terms:
+      armed group:        {charge: 0.1, valence: -0.1}
+      fighter:            {charge: 0.2, valence: 0.0}
+      soldier:            {charge: 0.1, valence: 0.0}
+      troops:             {charge: 0.1, valence: 0.0, kind: fixed}
+      security forces:    {charge: 0.1, valence: 0.2, kind: fixed}
+      rebel:              {charge: 0.4, valence: -0.1}
+      guerrilla:          {charge: 0.5, valence: -0.2}
+      gunmen:             {charge: 0.4, valence: -0.4, forms: [gunmen, gunman]}
+      militant:           {charge: 0.5, valence: -0.5}
+      insurgent:          {charge: 0.5, valence: -0.4}
+      militia:            {charge: 0.4, valence: -0.3, forms: [militia, militias, militiamen]}
+      paramilitary:       {charge: 0.5, valence: -0.4, forms: [paramilitary, paramilitaries]}
+      extremist:          {charge: 0.8, valence: -0.8}
+      jihadist:           {charge: 0.85, valence: -0.8}
+      terrorist:          {charge: 0.95, valence: -1.0}
+      regime forces:      {charge: 0.7, valence: -0.7, kind: fixed}
+      occupation forces:  {charge: 0.8, valence: -0.8, forms: [occupation forces, occupying forces, occupation troops]}
+      resistance fighter: {charge: 0.6, valence: 0.6}
+      freedom fighter:    {charge: 0.8, valence: 0.9}
+
+  protest_actor:
+    label: Naming protesters
+    question: What did the outlet call the people protesting?
+    kind: noun
+    terms:
+      demonstrator:       {charge: 0.0, valence: 0.0}
+      protester:          {charge: 0.05, valence: 0.0, forms: [protester, protesters, protestor, protestors]}
+      counter-protester:  {charge: 0.05, valence: 0.0, forms: [counter-protester, counter-protesters, counterprotester, counterprotesters]}
+      marcher:            {charge: 0.0, valence: 0.1}
+      crowd:              {charge: 0.05, valence: 0.0}
+      activist:           {charge: 0.15, valence: 0.2}
+      peaceful protester: {charge: 0.4, valence: 0.6, forms: [peaceful protester, peaceful protesters, peaceful demonstrators, peaceful demonstrator]}
+      agitator:           {charge: 0.7, valence: -0.7}
+      rioter:             {charge: 0.8, valence: -0.8}
+      mob:                {charge: 0.85, valence: -0.9}
+      looter:             {charge: 0.85, valence: -0.9}
+      anarchist:          {charge: 0.8, valence: -0.8}
+      insurrectionist:    {charge: 0.9, valence: -0.9}
+      thug:               {charge: 0.95, valence: -1.0}
+
+  protest_event:
+    label: Naming the protest
+    question: What did the outlet call the gathering?
+    kind: noun
+    terms:
+      demonstration:      {charge: 0.0, valence: 0.0}
+      protest:            {charge: 0.05, valence: 0.0}
+      rally:              {charge: 0.05, valence: 0.1, forms: [rally, rallies]}
+      protest march:      {charge: 0.05, valence: 0.1}
+      vigil:              {charge: 0.1, valence: 0.3}
+      sit-in:             {charge: 0.1, valence: 0.1}
+      unrest:             {charge: 0.35, valence: -0.3, kind: fixed}
+      disturbance:        {charge: 0.3, valence: -0.3}
+      uprising:           {charge: 0.6, valence: 0.3}
+      riot:               {charge: 0.8, valence: -0.8}
+      insurrection:       {charge: 0.9, valence: -0.9}
+
+  attribution:
+    label: Reporting what people said
+    question: Which verb did the outlet use to report a statement?
+    kind: verb
+    terms:
+      say:                {charge: 0.0, certainty: 0.0}
+      tell:               {charge: 0.0, certainty: 0.0}
+      according to:       {charge: 0.0, certainty: 0.0, kind: fixed}
+      state:              {charge: 0.05, certainty: 0.0, forms: [stated, states that, stating]}
+      note:               {charge: 0.05, certainty: 0.1, forms: [noted, notes that, noting that]}
+      explain:            {charge: 0.05, certainty: 0.1, forms: [explained, explains, explaining]}
+      acknowledge:        {charge: 0.2, certainty: 0.4}
+      confirm:            {charge: 0.1, certainty: 0.6}
+      disclose:           {charge: 0.2, certainty: 0.4}
+      reveal:             {charge: 0.4, certainty: 0.6}
+      warn:               {charge: 0.3, certainty: 0.2}
+      vow:                {charge: 0.3, certainty: 0.0}
+      assert:             {charge: 0.3, certainty: -0.1}
+      contend:            {charge: 0.2, certainty: -0.2}
+      insist:             {charge: 0.4, certainty: -0.3}
+      claim:              {charge: 0.35, certainty: -0.5, forms: [claimed, claims, claiming]}
+      allege:             {charge: 0.4, certainty: -0.6, forms: [alleged, alleges, alleging]}
+      purport:            {charge: 0.5, certainty: -0.7, forms: [purported, purports, purporting]}
+      admit:              {charge: 0.5, certainty: 0.7}
+      concede:            {charge: 0.4, certainty: 0.6}
+      confess:            {charge: 0.7, certainty: 0.8}
+      tout:               {charge: 0.5, certainty: -0.3}
+      boast:              {charge: 0.6, certainty: -0.4}
+      brag:               {charge: 0.7, certainty: -0.5}
+      fume:               {charge: 0.7, certainty: -0.3, forms: [fumed, fumes, fuming]}
+      lash out:           {charge: 0.8, certainty: -0.3, forms: [lashed out, lashes out, lashing out]}
+      rant:               {charge: 0.85, certainty: -0.6, forms: [ranted, rants, ranting]}
+      falsely claimed:    {charge: 0.8, certainty: -1.0, forms: [falsely claimed, falsely claims, falsely claiming, falsely said, falsely asserted]}
+      without evidence:   {charge: 0.7, certainty: -0.9, forms: [without evidence, baselessly claimed, baselessly claims, without providing evidence, without offering evidence]}
+
+  criticism:
+    label: Describing criticism
+    question: How did the outlet describe one side criticizing another?
+    kind: verb
+    terms:
+      disagree:           {charge: 0.1}
+      dispute:            {charge: 0.15, forms: [disputed, disputes, disputing]}
+      criticize:          {charge: 0.2, forms: [criticized, criticised, criticizes, criticises, criticizing, criticising]}
+      reject:             {charge: 0.2, forms: [rejected, rejects, rejecting]}
+      condemn:            {charge: 0.5}
+      denounce:           {charge: 0.55}
+      rebuke:             {charge: 0.5}
+      hit out at:         {charge: 0.6, forms: [hit out at, hits out at, hitting out at]}
+      mock:               {charge: 0.7, forms: [mocked, mocks, mocking]}
+      lambast:            {charge: 0.8, forms: [lambasted, lambasts, lambasting, lambaste, lambastes]}
+      slam:               {charge: 0.85}
+      blast:              {charge: 0.85, forms: [blasted, blasting]}
+      rip into:           {charge: 0.85, forms: [ripped into, rips into, ripping into]}
+      tear into:          {charge: 0.85, forms: [tore into, tears into, tearing into, torn into]}
+      eviscerate:         {charge: 0.95}
+
+  migration_actor:
+    label: Naming migrants
+    question: What did the outlet call the people crossing borders?
+    kind: noun
+    terms:
+      migrant:            {charge: 0.1, valence: 0.0}
+      immigrant:          {charge: 0.05, valence: 0.0}
+      asylum seeker:      {charge: 0.1, valence: 0.3}
+      refugee:            {charge: 0.2, valence: 0.4}
+      newcomer:           {charge: 0.3, valence: 0.4}
+      undocumented immigrant: {charge: 0.4, valence: 0.3, forms: [undocumented immigrant, undocumented immigrants, undocumented migrant, undocumented migrants]}
+      border crosser:     {charge: 0.3, valence: -0.2}
+      economic migrant:   {charge: 0.4, valence: -0.3}
+      illegal immigrant:  {charge: 0.6, valence: -0.6, forms: [illegal immigrant, illegal immigrants, illegal migrant, illegal migrants]}
+      illegal alien:      {charge: 0.9, valence: -0.9}
+      illegals:           {charge: 1.0, valence: -1.0, kind: fixed}
+
+  migration_flow:
+    label: Describing migration numbers
+    question: How did the outlet describe the number of people arriving?
+    kind: noun
+    context: [migrant, migrants, migration, immigrant, immigrants, immigration, asylum, border, refugee, refugees, crossing, crossings, arrivals]
+    terms:
+      arrivals:           {charge: 0.0, kind: fixed}
+      crossings:          {charge: 0.05, kind: fixed}
+      influx:             {charge: 0.5, valence: -0.4}
+      surge:              {charge: 0.5, valence: -0.4}
+      wave:               {charge: 0.5, valence: -0.3}
+      exodus:             {charge: 0.6, valence: 0.2}
+      border crisis:      {charge: 0.6, valence: -0.3}
+      flood:              {charge: 0.85, valence: -0.7, forms: [flood, floods, flooding, flooded, flood of]}
+      invasion:           {charge: 1.0, valence: -1.0}
+      swarm:              {charge: 1.0, valence: -1.0, forms: [swarm, swarms, swarming, swarmed]}
+
+  economic_move:
+    label: Describing economic moves
+    question: How did the outlet describe numbers going up or down?
+    kind: verb
+    context: [share, shares, stock, stocks, market, markets, price, prices, index, indexes, inflation, rate, rates, percent, "%", dow, nasdaq, bond, bonds, yield, yields, currency, oil, gold, bitcoin, unemployment, gdp, economy, sales, profit, profits, earnings, wages, mortgage, mortgages, value, points, dollar, euro, pound, cost, costs]
+    terms:
+      rise:               {charge: 0.0}
+      increase:           {charge: 0.0}
+      edge up:            {charge: 0.0, forms: [edged up, edges up, edging up, edged higher, edged lower, edged down]}
+      fall:               {charge: 0.0, exclude: [asleep, ill]}
+      decline:            {charge: 0.0}
+      ease:               {charge: 0.0}
+      gain:               {charge: 0.05}
+      dip:                {charge: 0.1}
+      drop:               {charge: 0.1}
+      climb:              {charge: 0.15}
+      slip:               {charge: 0.15}
+      slide:              {charge: 0.3}
+      jump:               {charge: 0.4}
+      sink:               {charge: 0.4}
+      leap:               {charge: 0.5}
+      surge:              {charge: 0.6}
+      spike:              {charge: 0.6}
+      tumble:             {charge: 0.6}
+      slump:              {charge: 0.6}
+      soar:               {charge: 0.7}
+      plunge:             {charge: 0.75}
+      rocket:             {charge: 0.8, forms: [rocketed, rockets, rocketing]}
+      skyrocket:          {charge: 0.9}
+      explode:            {charge: 0.85, forms: [exploded, explodes, exploding]}
+      plummet:            {charge: 0.85}
+      tank:               {charge: 0.85, forms: [tanked, tanks, tanking]}
+      nosedive:           {charge: 0.9, forms: [nosedived, nosedives, nosediving, nosedive]}
+      crash:              {charge: 0.9}
+      collapse:           {charge: 0.9}
+      crater:             {charge: 0.9, forms: [cratered, craters, cratering]}
+
+  captivity:
+    label: Describing people being held
+    question: What did the outlet call people taken or held?
+    kind: noun
+    terms:
+      detainee:           {charge: 0.2, valence: 0.0}
+      prisoner:           {charge: 0.3, valence: -0.1}
+      captive:            {charge: 0.5, valence: 0.3}
+      hostage:            {charge: 0.7, valence: 0.6}
+      abductee:           {charge: 0.6, valence: 0.5}
+      political prisoner: {charge: 0.6, valence: 0.6}
+      taken into custody: {charge: 0.0, agency: 0.3, kind: fixed}
+      detain:             {charge: 0.1, agency: 0.4, forms: [detained, detains, detaining]}
+      arrest:             {charge: 0.1, agency: 0.4, forms: [arrested, arrests, arresting]}
+      capture:            {charge: 0.4, agency: 0.6, forms: [captured, captures, capturing]}
+      seize:              {charge: 0.5, agency: 0.6, context: [people, men, women, children, civilians, person, hostages, soldiers, crew]}
+      round up:           {charge: 0.7, agency: 0.7, valence: 0.4, forms: [rounded up, rounds up, rounding up]}
+      abduct:             {charge: 0.6, agency: 0.9, valence: 0.5, forms: [abducted, abducts, abducting]}
+      kidnap:             {charge: 0.7, agency: 0.9, valence: 0.5, forms: [kidnapped, kidnaps, kidnapping, kidnapped]}
+
+  crime_subject:
+    label: Naming a suspect
+    question: What did the outlet call the person accused?
+    kind: noun
+    terms:
+      suspect:            {charge: 0.1, valence: 0.0, certainty: -0.3}
+      the accused:        {charge: 0.1, valence: 0.0, certainty: -0.3, kind: fixed}
+      alleged attacker:   {charge: 0.2, valence: -0.1, certainty: -0.5, forms: [alleged attacker, alleged gunman, alleged shooter, alleged killer, alleged assailant]}
+      attacker:           {charge: 0.4, valence: -0.4}
+      assailant:          {charge: 0.4, valence: -0.4}
+      shooter:            {charge: 0.4, valence: -0.4}
+      perpetrator:        {charge: 0.4, valence: -0.5, certainty: 0.4}
+      criminal:           {charge: 0.6, valence: -0.6, certainty: 0.5}
+      killer:             {charge: 0.7, valence: -0.8, certainty: 0.6}
+      murderer:           {charge: 0.85, valence: -0.9, certainty: 0.8}
+      monster:            {charge: 1.0, valence: -1.0, certainty: 0.8}
+
+  contested_terms:
+    label: Contested political vocabulary
+    question: Which side's vocabulary did the outlet adopt?
+    kind: fixed
+    terms:
+      climate change:     {charge: 0.0}
+      global warming:     {charge: 0.1}
+      climate crisis:     {charge: 0.6}
+      climate emergency:  {charge: 0.7}
+      climate catastrophe: {charge: 0.8}
+      climate alarmism:   {charge: 0.8, forms: [climate alarmism, climate alarmists, climate alarmist]}
+      climate hoax:       {charge: 1.0}
+      estate tax:         {charge: 0.1}
+      death tax:          {charge: 0.8}
+      abortion rights:    {charge: 0.2, forms: [abortion rights, abortion-rights]}
+      anti-abortion:      {charge: 0.2, forms: [anti-abortion, anti abortion]}
+      pro-life:           {charge: 0.6, forms: [pro-life, pro life]}
+      pro-choice:         {charge: 0.6, forms: [pro-choice, pro choice]}
+      pro-abortion:       {charge: 0.8}
+      forced birth:       {charge: 0.9, forms: [forced birth, forced-birth]}
+      gun control:        {charge: 0.3}
+      gun safety:         {charge: 0.4}
+      gun rights:         {charge: 0.4}
+      weapons of war:     {charge: 0.8}
+      gun grab:           {charge: 0.9, forms: [gun grab, gun grabs, gun-grabbing, gun grabbers]}
+      tax cuts:           {charge: 0.1, forms: [tax cut, tax cuts]}
+      tax relief:         {charge: 0.5}
+      tax breaks for the wealthy: {charge: 0.8, forms: [tax breaks for the wealthy, tax cuts for the rich, tax breaks for the rich, giveaways to the rich]}
+      handouts:           {charge: 0.8, forms: [handout, handouts]}
+      regime:             {charge: 0.6, valence: -0.6, forms: [regime, regimes]}
+      far-right:          {charge: 0.5, forms: [far-right, far right]}
+      far-left:           {charge: 0.5, forms: [far-left, far left]}
+      radical left:       {charge: 0.8, forms: [radical left, radical-left, radical leftists]}
+      radical right:      {charge: 0.8, forms: [radical right, radical-right]}
+      woke:               {charge: 0.8}
+      rigged election:    {charge: 0.9, forms: [rigged election, stolen election, rigged elections]}
+      election denier:    {charge: 0.7, forms: [election denier, election deniers]}
+
+  # ---- markers (not synonym groups, but they shape how certain / loud the text sounds)
+
+  hedging:
+    label: Hedging and unverified claims
+    question: How often does the outlet report things as unconfirmed?
+    kind: fixed
+    marker: true
+    terms:
+      reportedly:         {certainty: -0.6}
+      allegedly:          {certainty: -0.6}
+      apparently:         {certainty: -0.5}
+      purportedly:        {certainty: -0.7}
+      is said to:         {certainty: -0.5, forms: [is said to, are said to, was said to, were said to]}
+      sources say:        {certainty: -0.6, forms: [sources say, sources said, a source said, a source says, sources told, a source told]}
+      unconfirmed:        {certainty: -0.7, forms: [unconfirmed, unverified]}
+      it is believed:     {certainty: -0.5, forms: [it is believed, it was believed, it is understood, it is thought]}
+      rumored:            {certainty: -0.8, forms: [rumored, rumoured, rumors, rumours]}
+
+  anonymous_sources:
+    label: Anonymous sourcing
+    question: How often does the outlet rely on unnamed sources?
+    kind: fixed
+    marker: true
+    terms:
+      people familiar:    {certainty: -0.3, forms: [people familiar with, person familiar with, sources familiar with, someone familiar with]}
+      on condition of anonymity: {certainty: -0.3, forms: [on condition of anonymity, on the condition of anonymity, spoke anonymously, requested anonymity, asked not to be named, declined to be named]}
+      insiders:           {certainty: -0.4, forms: [insider, insiders, an insider said]}
+      unnamed officials:  {certainty: -0.3, forms: [unnamed official, unnamed officials, senior official said, officials said privately]}
+
+  transparency:
+    label: Transparency markers
+    question: Does the outlet flag what it could not verify or who did not respond?
+    kind: fixed
+    marker: true
+    terms:
+      could not verify:   {certainty: 0.0, forms: [could not be independently verified, could not independently verify, has not been independently verified, not been independently verified, could not be verified, was unable to verify, were unable to verify, could not immediately verify, could not confirm, has not verified, hasn't verified]}
+      no response:        {certainty: 0.0, forms: [did not respond to a request for comment, did not immediately respond, did not return a request for comment, declined to comment, did not respond to requests for comment, could not be reached for comment]}
+      correction:         {certainty: 0.0, forms: [correction, this article has been updated, this story has been updated, an earlier version of this]}
+
+  boosters:
+    label: Certainty boosters
+    question: Does the outlet state contested things as obvious?
+    kind: fixed
+    marker: true
+    terms:
+      clearly:            {charge: 0.4, certainty: 0.8}
+      obviously:          {charge: 0.5, certainty: 0.8}
+      undeniably:         {charge: 0.6, certainty: 0.9}
+      undoubtedly:        {charge: 0.5, certainty: 0.9}
+      without a doubt:    {charge: 0.5, certainty: 0.9}
+      of course:          {charge: 0.3, certainty: 0.6}
+      make no mistake:    {charge: 0.7, certainty: 0.9}
+      the truth is:       {charge: 0.6, certainty: 0.9, forms: [the truth is, the fact is, the reality is]}
+      everyone knows:     {charge: 0.7, certainty: 0.9}
+      indisputably:       {charge: 0.6, certainty: 1.0, forms: [indisputably, indisputable]}
+
+  sensational:
+    label: Sensational language
+    question: How much attention-grabbing language does the outlet use?
+    kind: fixed
+    marker: true
+    terms:
+      shocking:           {charge: 0.9}
+      stunning:           {charge: 0.8}
+      bombshell:          {charge: 0.95}
+      explosive:          {charge: 0.8, exclude: [device, devices, ordnance, material, materials, charge, charges, vest]}
+      chilling:           {charge: 0.8}
+      horrifying:         {charge: 0.9, forms: [horrifying, horrific, horrendous]}
+      terrifying:         {charge: 0.85}
+      devastating:        {charge: 0.7}
+      outrage:            {charge: 0.8, forms: [outrage, outraged, outrageous]}
+      firestorm:          {charge: 0.9}
+      meltdown:           {charge: 0.9}
+      chaos:              {charge: 0.75, forms: [chaos, chaotic]}
+      mayhem:             {charge: 0.85}
+      nightmare:          {charge: 0.85}
+      disaster:           {charge: 0.6, forms: [disaster, disastrous]}
+      catastrophic:       {charge: 0.75}
+      unprecedented:      {charge: 0.5}
+      brutal:             {charge: 0.8, forms: [brutal, brutally]}
+      vicious:            {charge: 0.85, forms: [vicious, viciously]}
+      savage:             {charge: 0.9, forms: [savage, savagely]}
+      heroic:             {charge: 0.7, forms: [heroic, heroically]}
+      furious:            {charge: 0.8, forms: [furious, fury]}
+      scathing:           {charge: 0.75}
+      damning:            {charge: 0.75}
+      humiliating:        {charge: 0.8, forms: [humiliating, humiliation]}
+      disgraceful:        {charge: 0.85, forms: [disgraceful, disgrace, shameful]}
+      jaw-dropping:       {charge: 0.95, forms: [jaw-dropping, mind-blowing, you won't believe]}

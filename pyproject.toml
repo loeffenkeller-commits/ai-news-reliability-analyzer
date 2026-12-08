@@ -1,0 +1,36 @@
+[project]
+name = "newsanalyzer"
+version = "1.0.0"
+description = "AI News Scraper & Reliability Analyzer: compares stories across news organizations and scores source reliability"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "PyYAML>=6.0",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+ai = ["sentence-transformers>=3.0", "trafilatura>=1.12"]
+
+[project.scripts]
+newsanalyzer = "newsanalyzer.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["newsanalyzer"]
+
+[tool.setuptools.package-data]
+newsanalyzer = ["templates/*.j2"]
