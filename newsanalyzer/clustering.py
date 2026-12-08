@@ -130,7 +130,7 @@ def _describe(sid, members, articles, spaces, probs, fused) -> Story:
         centroid = np.asarray(kw.matrix[members].mean(axis=0)).ravel()
         top = centroid.argsort()[::-1]
         for idx in top:
-            term = kw.features[idx]
+            term = kw.display.get(kw.features[idx], kw.features[idx])
             if not any(term in k or k in term for k in keywords):
                 keywords.append(term)
             if len(keywords) >= 6:

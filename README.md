@@ -18,6 +18,9 @@ The core idea: outlets covering the same event make different **word choices**. 
 *illegal aliens* can be the same people. The analyzer lines those choices up side by side, measures how loaded each one
 is, and uses that together with sourcing, corroboration and other signals to score the reporting.
 
+Every morning it can **email you a digest**: the day's important stories, what actually happened (from the facts
+most outlets agree on), how each outlet spun it, and which stories were blown way out of proportion.
+
 ![Report screenshot](docs/screenshot.png)
 
 ---
@@ -30,7 +33,7 @@ flowchart LR
     B --> C["3 - Group stories<br/>semantic + keywords + entities + phrasing<br/>must agree"]
     C --> D["4 - Compare word choice<br/>died / killed / murdered<br/>protesters / rioters ..."]
     D --> E["5 - Score reliability<br/>sourcing, neutral language,<br/>corroboration, framing ..."]
-    E --> F["Report<br/>HTML + JSON + CSV"]
+    E --> F["Report + daily email<br/>what happened, how it was spun,<br/>what was blown out of proportion"]
 ```
 
 1. **Scrape** – reads each outlet's RSS/Atom feeds, then downloads the article page and extracts the body text
@@ -132,6 +135,68 @@ else was sensational. Being more charged or more one-sided than the consensus is
 
 ---
 
+## Daily email digest
+
+Every morning the analyzer emails a short, organized recap of the news:
+
+![Daily email digest](docs/digest.png)
+
+- **Quick take** – the biggest story, the most overblown one, and today's most reliable and most loaded outlets.
+- **Top stories** – ranked by how many outlets independently covered them. Each card shows:
+  - **What happened** – real sentences from the coverage, chosen because they carry the names and figures most
+    outlets agree on and use no loaded words, hedging or unnamed sources. Nothing is generated or invented.
+  - **Outlets agree on** – the figures and names that several outlets reported.
+  - **Disputed** – figures outlets disagree on (e.g. "Lakeview Ledger says 4 people dead (others: 3)").
+  - **How each outlet worded it** – outlets grouped by the word they leaned on, colored from neutral to loaded
+    (died → killed → massacred, demonstrators → rioters).
+  - **Spin to watch for** – which outlet cast the people involved more negatively or more sympathetically, or
+    described deaths without saying who caused them.
+  - **Best read / Most loaded** – links to the most reliable and the most charged coverage.
+- **Blown out of proportion / heavily slanted** – small events covered as if they were huge. A story is flagged when
+  the coverage is loud but has little substance behind it: lots of charged and sensational words (compared with the
+  day's typical story), headlines more dramatic than the articles, few facts outlets can agree on, speculation and
+  unnamed sources, and a lot of opinion voice. The card shows **what actually happened** next to **how it was sold**
+  (the loudest headlines), lists **why it's flagged**, and names the outlets **pushing it hardest** (much louder than the
+  rest, or running several pieces when others ran one). Stories with hard outcomes such as deaths are never called
+  overblown – they can still be flagged as slanted.
+- **Outlet scorecard** – each outlet's reliability score for the day and how many loaded words it used.
+
+### Set it up (about 5 minutes, all in the browser)
+
+The email is sent from a Gmail account using a Gmail *App Password* (a separate password just for this, which you can
+revoke at any time).
+
+1. **Turn on 2-Step Verification** for the Gmail account that will send the digest (Google Account → Security).
+   Google only lets you create app passwords once it's on.
+2. **Create an App Password** at <https://myaccount.google.com/apppasswords>. Name it "News digest" and copy the
+   16-character password (it's shown only once).
+3. In this repository go to **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+   | Secret | Value |
+   |---|---|
+   | `DIGEST_TO` | the email address to send the digest to (separate several with commas) |
+   | `SMTP_USERNAME` | the Gmail address that sends it |
+   | `SMTP_PASSWORD` | the 16-character app password |
+
+   Using another provider? Also add `SMTP_HOST` and `SMTP_PORT` (465 for SSL or 587 for STARTTLS).
+4. **Test it:** Actions → **Scrape & analyze the news** → **Run workflow** (leave "Email the digest" ticked).
+   The email arrives about 10 minutes later. Check your spam folder the first time and mark it "Not spam".
+
+After that it arrives on its own every morning (the run starts at 6:23 am New York time in winter and 7:23 am in summer;
+GitHub sometimes starts scheduled runs a little late). Secrets stay private even though the repository is public, and
+everyone on the list is BCC'd, so recipients don't see each other's addresses.
+
+**Two things to know**
+- GitHub pauses scheduled workflows in public repositories after 60 days without any repository activity. If the
+  emails stop, open the Actions tab and click **Enable workflow** (any commit also resets the clock).
+- To stop the emails, delete the `DIGEST_TO` secret. To change when it arrives, edit the `cron` line in
+  `.github/workflows/analyze.yml` (times are UTC).
+
+To preview the digest without email, open `digest.html` in the run's **news-report** artifact, or the synthetic one in
+`examples/sample_report/digest.html`.
+
+---
+
 ## Running it (no installs needed)
 
 Everything runs on GitHub's servers through **GitHub Actions**.
@@ -157,6 +222,9 @@ python -m newsanalyzer run --out site      # scrape all outlets, analyze, write 
 python -m newsanalyzer run --topic "ceasefire, truce" --hours 24
 python -m newsanalyzer scrape --articles data/articles.json   # just collect
 python -m newsanalyzer analyze --articles data/articles.json  # analyze a saved collection
+python -m newsanalyzer digest --analysis site/analysis.json   # rebuild digest.html / digest.txt
+DIGEST_TO=you@example.com SMTP_USERNAME=... SMTP_PASSWORD=... \
+  python -m newsanalyzer digest --analysis site/analysis.json --send   # and email it
 ```
 
 Useful options: `--embedder lsa|transformer|auto`, `--no-fulltext` (feed summaries only, fast), `--cut 0.6`
@@ -167,6 +235,7 @@ Useful options: `--embedder lsa|transformer|auto`, `--no-fulltext` (feed summari
 | File | Contents |
 |---|---|
 | `index.html` | Self-contained report: outlet ranking, every multi-outlet story with vector agreement, word-choice tables, figures, ranked coverage with reasons |
+| `digest.html` / `digest.txt` | The daily email (HTML and plain-text versions) |
 | `analysis.json` | Everything: per-article framing mentions, style features, scores, story comparisons, pairwise similarities |
 | `articles.csv` | One row per article with score components – easy to open in a spreadsheet |
 
@@ -190,6 +259,10 @@ newsanalyzer/
   clustering.py     multi-vector voting and story grouping
   compare.py        outlet-by-outlet word choice and figure comparison
   reliability.py    article and outlet scoring with reasons
+  summarize.py      "what actually happened" from sentences most outlets agree on
+  signals.py        importance, overhype and slant per story
+  digest.py         the daily email (templates/digest_email.html.j2)
+  emailer.py        SMTP sending, configured by GitHub secrets
   pipeline.py       end-to-end analysis
   report.py         HTML / JSON / CSV output (templates/report.html.j2)
   cli.py            command-line interface

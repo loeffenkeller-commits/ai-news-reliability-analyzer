@@ -4,6 +4,7 @@
     python -m newsanalyzer scrape   --sources config/sources.yaml --articles data/articles.json
     python -m newsanalyzer analyze  --articles data/articles.json --out site
     python -m newsanalyzer demo     --out examples/sample_report
+    python -m newsanalyzer digest   --analysis site/analysis.json --send
     python -m newsanalyzer framing  "Police massacred three protesters"
 """
 
@@ -14,6 +15,8 @@ import logging
 import sys
 from pathlib import Path
 
+from .digest import load_result, write_digest
+from .emailer import EmailConfigError, send as send_email, settings_from_env
 from .framing import Lexicon, explain_text
 from .models import load_articles, save_articles
 from .pipeline import analyze
@@ -45,8 +48,10 @@ def _analyze_and_write(articles, args, sources=None, topic=None) -> int:
                      sources=sources, prior_weight=args.prior_weight, cut=args.cut,
                      max_hours_apart=args.max_hours_apart, title=args.title, topic=topic)
     paths = write_all(result, args.out)
+    digest = write_digest(result, args.out)
     print(console_summary(result))
-    print(f"\nReport: {paths['html']}\nData:   {paths['json']}, {paths['csv']}")
+    print(f"\nReport: {paths['html']}\nDigest: {Path(args.out) / 'digest.html'}  ({digest['subject']})"
+          f"\nData:   {paths['json']}, {paths['csv']}")
     return 0
 
 
@@ -92,6 +97,15 @@ def main(argv: list[str] | None = None) -> int:
     _add_analysis_args(p_demo)
     p_demo.set_defaults(out="examples/sample_report", title="Sample report (synthetic outlets)")
 
+    p_dg = sub.add_parser("digest", help="build the daily digest from analysis.json and optionally email it")
+    p_dg.add_argument("--analysis", default="site/analysis.json")
+    p_dg.add_argument("--out", default=None, help="folder for digest.html / digest.txt (default: next to analysis.json)")
+    p_dg.add_argument("--report-url", default=None, help="link to the full report, shown at the bottom of the email")
+    p_dg.add_argument("--max-top", type=int, default=6, help="how many top stories")
+    p_dg.add_argument("--max-flagged", type=int, default=5, help="how many overblown / slanted stories")
+    p_dg.add_argument("--tz", default="America/New_York", help="time zone for the date in the email")
+    p_dg.add_argument("--send", action="store_true", help="email it (needs DIGEST_TO, SMTP_USERNAME, SMTP_PASSWORD)")
+
     p_fr = sub.add_parser("framing", help="show the framing words in a sentence or paragraph")
     p_fr.add_argument("text", nargs="+")
     p_fr.add_argument("--lexicon", default=None)
@@ -102,6 +116,22 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "framing":
         print(explain_text(" ".join(args.text), Lexicon(args.lexicon)))
+        return 0
+
+    if args.cmd == "digest":
+        result = load_result(args.analysis)
+        out = args.out or str(Path(args.analysis).parent)
+        d = write_digest(result, out, report_url=args.report_url, max_top=args.max_top,
+                         max_flagged=args.max_flagged, tz=args.tz)
+        print(f"Digest written to {Path(out) / 'digest.html'}\nSubject: {d['subject']}")
+        if args.send:
+            try:
+                settings = settings_from_env()
+            except EmailConfigError as exc:
+                print(f"Not sending: {exc}", file=sys.stderr)
+                return 2
+            send_email(d["subject"], d["html"], d["text"], settings)
+            print(f"Emailed to {len(settings['to'])} recipient(s).")
         return 0
 
     if args.cmd == "demo":

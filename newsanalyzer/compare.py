@@ -9,6 +9,7 @@ figures each outlet reported.
 
 from __future__ import annotations
 
+import re
 import statistics
 from collections import Counter, defaultdict
 
@@ -134,7 +135,15 @@ def compare_facts(story: Story, articles: list[Article]) -> dict:
     n_out = len(ents_by)
     ent_counts = Counter(e for s in ents_by.values() for e in s)
     need = max(2, (n_out + 1) // 2)
-    consensus_entities = [e for e, c in ent_counts.most_common() if c >= need][:15]
+    consensus_entities = [e for e, c in ent_counts.most_common() if c >= need]
+    # drop names already contained in a longer one ("reyes" when we have "dana reyes")
+    consensus_entities = [e for e in consensus_entities
+                          if not any(e != o and set(e.split()) <= set(o.split()) for o in consensus_entities)][:15]
+    texts = " ".join(articles[i].full for i in story.members)
+    display = {}
+    for e in consensus_entities:
+        m = re.search(r"(?<!\w)" + re.escape(e) + r"(?!\w)", texts, re.IGNORECASE)
+        display[e] = m.group(0) if m else e.title()
 
     figures: dict[str, dict[str, list[float]]] = defaultdict(dict)
     for outlet, nouns in nums_by.items():
@@ -153,4 +162,4 @@ def compare_facts(story: Story, articles: list[Article]) -> dict:
             "agree": sorted(o for o, vals in per.items() if value in vals) if n >= 2 else [],
             "differ": differ if n >= 2 else {o: v for o, v in sorted(per.items())},
         })
-    return {"consensus_entities": consensus_entities, "figures": out}
+    return {"consensus_entities": consensus_entities, "entity_display": display, "figures": out}

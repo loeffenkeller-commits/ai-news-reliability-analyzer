@@ -82,6 +82,24 @@ def content_words(text: str) -> list[str]:
     return [w for w in words(text) if w not in STOPWORDS and len(w) > 2]
 
 
+def stem(word: str) -> str:
+    """Light suffix stripping so 'silenced', 'silencing' and 'silences' match."""
+    w = word.lower().removesuffix("'s")
+    for suf, min_len in (("ingly", 7), ("ings", 6), ("ing", 5), ("edly", 6), ("ies", 5), ("ied", 5),
+                         ("ed", 4), ("es", 4), ("ly", 5), ("s", 4)):
+        if w.endswith(suf) and len(w) >= min_len and not w.endswith("ss"):
+            w = w[: -len(suf)]
+            break
+    if w.endswith("e") and len(w) > 4:
+        w = w[:-1]
+    return w
+
+
+def stemmed_tokens(text: str) -> list[str]:
+    """Content words, stemmed - used by the keyword and LSA vectors."""
+    return [stem(w) for w in content_words(text)]
+
+
 # --------------------------------------------------------------------------- numbers
 
 _NUMBER_WORDS = {

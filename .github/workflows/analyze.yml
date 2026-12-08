@@ -2,7 +2,8 @@ name: Scrape & analyze the news
 
 # Runs the full pipeline on GitHub's servers - nothing needs to be installed locally.
 #   * Run it any time: Actions tab -> "Scrape & analyze the news" -> Run workflow
-#   * It also runs once a day on its own.
+#   * It also runs every morning on its own and emails the daily digest
+#     (set the DIGEST_TO, SMTP_USERNAME and SMTP_PASSWORD secrets - see README).
 #   * The report is attached to every run (Artifacts -> news-report) and, if GitHub Pages
 #     is set to "GitHub Actions" in Settings -> Pages, published as a website.
 
@@ -16,9 +17,14 @@ on:
       hours:
         description: "Only use articles from the last N hours"
         required: false
-        default: "36"
+        default: "30"
+      send_email:
+        description: "Email the digest when done"
+        type: boolean
+        required: false
+        default: true
   schedule:
-    - cron: "23 11 * * *" # daily, 11:23 UTC
+    - cron: "23 11 * * *" # daily at 11:23 UTC = 6:23 am New York in winter, 7:23 am in summer
 
 permissions:
   contents: read
@@ -50,10 +56,24 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-ai.txt
 
+      - name: Check whether GitHub Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "report_url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "report_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not set to 'GitHub Actions' (Settings -> Pages). The report is still available under Artifacts."
+          fi
+
       - name: Scrape and analyze
         env:
           TOPIC: ${{ github.event.inputs.topic }}
-          HOURS: ${{ github.event.inputs.hours || '36' }}
+          HOURS: ${{ github.event.inputs.hours || '30' }}
         run: |
           set --
           if [ -n "$TOPIC" ]; then set -- --topic "$TOPIC"; fi
@@ -65,6 +85,24 @@ jobs:
             --title "News Reliability Report" \
             "$@"
 
+      - name: Build the daily digest and email it
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.send_email == 'true' }}
+        continue-on-error: true # a mail problem shouldn't stop the report from being published
+        env:
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          REPORT_URL: ${{ steps.pages.outputs.report_url }}
+        run: |
+          if [ -z "$DIGEST_TO" ] || [ -z "$SMTP_USERNAME" ] || [ -z "$SMTP_PASSWORD" ]; then
+            python -m newsanalyzer digest --analysis site/analysis.json --report-url "$REPORT_URL"
+            echo "::notice::Email not set up yet - add the DIGEST_TO, SMTP_USERNAME and SMTP_PASSWORD secrets (see README). The digest is in the news-report artifact as digest.html."
+            exit 0
+          fi
+          python -m newsanalyzer digest --analysis site/analysis.json --report-url "$REPORT_URL" --send
+
       - name: Add the synthetic sample report
         run: python -m newsanalyzer demo --out site/sample
 
@@ -74,18 +112,6 @@ jobs:
           name: news-report
           path: site
           retention-days: 30
-
-      - name: Check whether GitHub Pages is enabled
-        id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::GitHub Pages is not set to 'GitHub Actions' (Settings -> Pages). The report is still available under Artifacts."
-          fi
 
       - name: Package report for GitHub Pages
         if: steps.pages.outputs.enabled == 'true'

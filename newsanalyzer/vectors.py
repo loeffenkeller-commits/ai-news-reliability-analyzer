@@ -23,6 +23,7 @@ Framing spaces (how the story was told)
 from __future__ import annotations
 
 import logging
+from collections import Counter
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -35,9 +36,7 @@ from sklearn.preprocessing import normalize as l2_normalize
 from .framing import FramingResult, Lexicon, framing_vector
 from .models import Article
 from .style import STYLE_KEYS, TONE_KEYS
-from .text import STOPWORDS, entities, extract_quantities
-
-_SK_STOP = sorted({w.replace("'", "") for w in STOPWORDS} | {p for w in STOPWORDS for p in w.split("'")})
+from .text import STOPWORDS, content_words, entities, extract_quantities, stem, stemmed_tokens
 
 log = logging.getLogger(__name__)
 
@@ -53,6 +52,7 @@ class VectorSpace:
     backend: str = ""
     features: list[str] = field(default_factory=list)
     matrix: np.ndarray | None = None
+    display: dict[str, str] = field(default_factory=dict)  # stemmed feature -> readable word(s)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -96,7 +96,8 @@ def semantic_embeddings(texts: list[str], embedder: str = "auto", model_name: st
             if embedder == "transformer":
                 raise
             log.info("sentence-transformers unavailable (%s); using LSA embeddings", exc.__class__.__name__)
-    vec = TfidfVectorizer(stop_words=_SK_STOP, ngram_range=(1, 2), sublinear_tf=True, max_features=60000)
+    vec = TfidfVectorizer(tokenizer=stemmed_tokens, token_pattern=None, lowercase=False, ngram_range=(1, 2),
+                          sublinear_tf=True, max_features=60000)
     X = vec.fit_transform(texts)
     k = min(128, X.shape[0] - 1, X.shape[1] - 1)
     if k >= 2:
@@ -142,14 +143,21 @@ def build_spaces(
 
     # 2. keywords ----------------------------------------------------------------
     texts = [a.full for a in articles]
-    kv = TfidfVectorizer(stop_words=_SK_STOP, ngram_range=(1, 2), sublinear_tf=True, min_df=1,
-                         token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z\-]+\b")
+    kv = TfidfVectorizer(tokenizer=stemmed_tokens, token_pattern=None, lowercase=False, ngram_range=(1, 2),
+                         sublinear_tf=True, min_df=1)
     try:
         KX = kv.fit_transform(texts)
         spaces["keywords"] = VectorSpace("keywords", "grouping", "TF-IDF keyword and two-word-phrase overlap",
                                          _cosine(KX), backend="tf-idf 1-2 grams",
                                          features=list(kv.get_feature_names_out()))
         spaces["keywords"].matrix = KX
+        surface: dict[str, Counter] = {}
+        for t in texts:
+            for w in content_words(t):
+                surface.setdefault(stem(w), Counter())[w] += 1
+        readable = {st: c.most_common(1)[0][0] for st, c in surface.items()}
+        spaces["keywords"].display = {f: " ".join(readable.get(p, p) for p in f.split())
+                                      for f in spaces["keywords"].features}
     except ValueError:  # empty vocabulary
         spaces["keywords"] = VectorSpace("keywords", "grouping", "TF-IDF keyword overlap", np.eye(n))
 

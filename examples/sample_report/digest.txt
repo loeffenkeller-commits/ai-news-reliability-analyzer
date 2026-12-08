@@ -1,0 +1,71 @@
+News check Tue Dec 8: 3 top stories, 1 overblown · Three dead after police and demonstrators clash in Port Calder
+
+DAILY NEWS CHECK - Tuesday, December 8
+3 top stories from 6 outlets (20 articles)
+
+* Biggest story: Three dead after police and demonstrators clash in Port Calder (5 outlets)
+* Most overblown: Minister's microphone cuts out briefly during Port Calder speech
+* Most reliable: Meridian Wire (score 83)
+* Most loaded: The Evening Bugle (5.5 charged words per 100)
+
+TOP STORIES
+-----------
+
+1. Three dead after police and demonstrators clash in Port Calder  [5 outlets, 5 articles]
+   What happened: Three people died in Port Calder on Saturday after police and demonstrators clashed in Harbor Square, city officials said. Two of the three people who died were struck by live rounds, according to the city's chief medical examiner, Dr. Ines Halloran. Police Chief Martin Oyelaran acknowledged that officers fired live rounds during the clashes in Harbor Square.
+   Agreed: 12 officers injured, 3 people dead, Dana Reyes, Port Calder, Harbor Square, Martin Oyelaran, Samir Kostas
+   Disputed: Northgate Herald says 15 officers injured (others: 12)
+   Disputed: Lakeview Ledger says 4 people dead (others: 3)
+   Describing deaths: "die" - Meridian Wire | "lose their lives" - Summit Daily Post | "kill" - Northgate Herald | "shot and killed" - Coastal Dispatch | "massacre" - Lakeview Ledger
+   Naming protesters: "demonstrator" - Meridian Wire | "protester" - Coastal Dispatch | "crowd" - Summit Daily Post | "peaceful protester" - Lakeview Ledger | "rioter" - Northgate Herald
+   Naming the protest: "protest" - Coastal Dispatch, Lakeview Ledger, Meridian Wire | "unrest" - Summit Daily Post | "riot" - Northgate Herald
+   Spin: Lakeview Ledger's wording casts the people involved more sympathetically (massacre, slaughter).
+   Spin: Northgate Herald's wording casts the people involved more negatively (thug, mob).
+   Spin: Northgate Herald's wording casts the people involved more negatively (riot, unrest).
+   Best read: Meridian Wire (91.7) https://example.com/meridian-wire/port-calder-protest-deaths
+
+2. Veloria central bank raises key rate to 5.25%; shares fall  [4 outlets, 4 articles]
+   What happened: Veloria's central bank increased its key interest rate to 5.25% on Thursday, up half a percentage point, citing inflation of 6.8%. Governor Paul Andrada said inflation of 6.8% remained too high. The VX-40 stock index fell 2.1% after the decision, and the yield on 10-year government bonds rose to 4.9%.
+   Agreed: VX-40, Paul Andrada, Halden Securities, Clara Osei, Veloria
+   Describing economic moves: "fall" - Meridian Wire | "increase" - Summit Daily Post | "plunge" - Coastal Dispatch | "crater" - The Evening Bugle
+   Spin: Coastal Dispatch used more charged words (plunge, tumble) than the other outlets (who mostly used 'fall').
+   Spin: The Evening Bugle used more charged words (crater, nosedive) than the other outlets (who mostly used 'plunge').
+   Best read: Meridian Wire (76.9) https://example.com/meridian-wire/veloria-central-bank-raises-rates
+
+3. About 400 people cross into Veloria at Tessin border point, ministry says  [4 outlets, 4 articles]
+   What happened: About 400 people, many of them asylum seekers from neighboring Arland, crossed into Veloria at the Tessin border crossing on Monday, the Interior Ministry said. Ministry spokesperson Lena Varga said border officials had registered the arrivals and moved families with young children to a reception center in Tessin. The Regional Refugee Council said arrivals at Tessin had roughly doubled since October, as fighting in eastern Arland has displaced thousands.
+   Agreed: 400 people crossed, Interior Ministry, Arland, Tessin, Lena Varga, Regional Refugee Council
+   Disputed: The Evening Bugle says 600 people crossed (others: 400)
+   Describing migration numbers: "arrivals" - Meridian Wire | "exodus" - Lakeview Ledger | "border crisis" - The Evening Bugle | "flood" - Northgate Herald
+   Naming migrants: "migrant" - The Evening Bugle | "refugee" - Lakeview Ledger, Meridian Wire | "illegal immigrant" - Northgate Herald
+   Spin: Lakeview Ledger's wording casts the people involved more sympathetically (exodus).
+   Spin: Northgate Herald's wording casts the people involved more negatively (invasion, flood).
+   Spin: Northgate Herald's wording casts the people involved more negatively (illegal alien, illegal immigrant).
+   Best read: Meridian Wire (81.2) https://example.com/meridian-wire/tessin-border-crossing-arrivals
+
+BLOWN OUT OF PROPORTION / HEAVILY SLANTED
+-----------------------------------------
+
+1. Minister's microphone cuts out briefly during Port Calder speech  [4 outlets, 5 articles]
+   OVERBLOWN (hype 64/100)
+   - Very loaded coverage: 5.3 charged words per 100
+   - Headlines are more dramatic than the articles under them
+   - Thin on facts: only 3 confirmed details across 5 articles
+   - Leans on speculation and unnamed sources
+   - Pushed hardest by The Evening Bugle (10.3 loaded words per 100)
+   - Pushed hardest by Northgate Herald (8.0 loaded words per 100, 2 pieces)
+   What happened: Interior Minister Dana Reyes's microphone stopped working for about 10 seconds during a speech at the Port Calder Chamber of Commerce on Tuesday, event organizers said. Organizers said a loose cable caused the fault and that the microphone was working again within a minute. Reyes continued her remarks on the regional fuel tax after the interruption.
+   Agreed: Port Calder, Dana Reyes, Chamber of Commerce
+   Loud version (Northgate Herald): SILENCED: Minister's mic cut in shocking censorship scandal
+   Loud version (Northgate Herald): Mic-gate: outrage grows as questions mount over Reyes censorship
+   Best read: Meridian Wire (75.1) https://example.com/meridian-wire/reyes-microphone-fault
+
+OUTLET SCORECARD (text-based reliability, 0-100)
+   82.6  Meridian Wire  (4 articles, 0.0 loaded words/100)
+   73.3  Summit Daily Post  (3 articles, 0.0 loaded words/100)
+   70.5  Coastal Dispatch  (4 articles, 1.0 loaded words/100)
+   57.2  Lakeview Ledger  (2 articles, 3.1 loaded words/100)
+   54.4  Northgate Herald  (4 articles, 4.3 loaded words/100)
+   44.7  The Evening Bugle  (3 articles, 5.5 loaded words/100)
+
+Scores describe how stories are written (sourcing, wording, agreement between outlets), not whether they are true.

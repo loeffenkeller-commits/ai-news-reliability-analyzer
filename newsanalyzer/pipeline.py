@@ -13,7 +13,9 @@ from .compare import compare_story
 from .framing import Lexicon, analyze as analyze_framing
 from .models import Article
 from .reliability import LABELS, WEIGHTS, score_articles, score_outlets
+from .signals import add_signals
 from .style import style_features
+from .summarize import neutral_headline, summarize_story
 from .vectors import DEFAULT_MODEL, build_spaces
 
 log = logging.getLogger(__name__)
@@ -65,9 +67,15 @@ def analyze(
             "articles": ranked,
             "most_reliable": ranked[0] if ranked else None,
         }
+        consensus_entities, consensus_figures = None, None
         if s.multi_outlet:
             entry["comparison"] = compare_story(s, articles, framings, lexicon)
             entry["pairs"] = _pair_table(s.members, articles, spaces, fused)
+            consensus_entities = entry["comparison"]["consensus_entities"]
+            consensus_figures = {f["figure"]: f["consensus"] for f in entry["comparison"]["figures"]
+                                 if f["consensus"] is not None}
+        entry["summary"] = summarize_story(ranked, articles, framings, scores, consensus_entities, consensus_figures)
+        entry["neutral_headline"] = neutral_headline(ranked, articles, framings, scores, s.headline)
         story_dicts.append(entry)
 
     article_dicts = []
@@ -89,7 +97,7 @@ def analyze(
             "reliability": scores[i],
         })
 
-    return {
+    result = {
         "title": title,
         "topic": topic,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -115,6 +123,8 @@ def analyze(
         "stories": story_dicts,
         "articles": article_dicts,
     }
+    add_signals(result)
+    return result
 
 
 def _pair_table(members, articles, spaces, fused) -> list[dict]:

@@ -1,21 +1,21 @@
 {
   "title": "Sample report (synthetic outlets)",
   "topic": null,
-  "generated_at": "2026-12-08T17:23:19+00:00",
+  "generated_at": "2026-12-08T17:37:16+00:00",
   "version": "1.0.0",
   "counts": {
-    "articles": 15,
+    "articles": 20,
     "outlets": 6,
-    "stories": 3,
+    "stories": 4,
     "single_outlet": 2,
-    "full_text": 15
+    "full_text": 20
   },
   "vector_spaces": [
     {
       "name": "semantic",
       "role": "grouping",
       "description": "AI embedding of headline + lead: what the story means",
-      "backend": "LSA (14 dims)",
+      "backend": "LSA (19 dims)",
       "weight": 0.4
     },
     {
@@ -2019,20 +2019,20 @@
   "outlets": [
     {
       "outlet": "Meridian Wire",
-      "score": 84.4,
-      "text_score": 84.4,
+      "score": 82.6,
+      "text_score": 82.6,
       "prior": null,
-      "articles": 3,
+      "articles": 4,
       "full_text_share": 1.0,
       "components": {
         "sourcing": 0.991,
         "neutral_language": 1.0,
-        "framing_consensus": 0.829,
-        "corroboration": 0.789,
-        "specificity": 0.863,
-        "headline_fidelity": 0.979,
+        "framing_consensus": 0.871,
+        "corroboration": 0.815,
+        "specificity": 0.833,
+        "headline_fidelity": 0.984,
         "objectivity": 1.0,
-        "transparency": 0.883
+        "transparency": 0.825
       },
       "loaded_per_100w": 0.0,
       "top_charged_terms": []
@@ -2059,22 +2059,22 @@
     },
     {
       "outlet": "Coastal Dispatch",
-      "score": 71.5,
-      "text_score": 71.5,
+      "score": 70.5,
+      "text_score": 70.5,
       "prior": null,
-      "articles": 3,
+      "articles": 4,
       "full_text_share": 1.0,
       "components": {
-        "sourcing": 0.963,
-        "neutral_language": 0.648,
-        "framing_consensus": 0.686,
+        "sourcing": 0.964,
+        "neutral_language": 0.736,
+        "framing_consensus": 0.791,
         "corroboration": 1.0,
-        "specificity": 0.926,
-        "headline_fidelity": 0.818,
+        "specificity": 0.912,
+        "headline_fidelity": 0.864,
         "objectivity": 1.0,
-        "transparency": 0.583
+        "transparency": 0.6
       },
-      "loaded_per_100w": 1.273,
+      "loaded_per_100w": 0.955,
       "top_charged_terms": [
         "plunge",
         "tumble",
@@ -2110,54 +2110,54 @@
     },
     {
       "outlet": "Northgate Herald",
-      "score": 56.8,
-      "text_score": 56.8,
+      "score": 54.4,
+      "text_score": 54.4,
       "prior": null,
-      "articles": 2,
+      "articles": 4,
       "full_text_share": 1.0,
       "components": {
-        "sourcing": 0.87,
-        "neutral_language": 0.111,
-        "framing_consensus": 0.279,
-        "corroboration": 0.927,
-        "specificity": 0.712,
-        "headline_fidelity": 0.495,
-        "objectivity": 1.0,
-        "transparency": 0.65
+        "sourcing": 0.679,
+        "neutral_language": 0.066,
+        "framing_consensus": 0.64,
+        "corroboration": 0.901,
+        "specificity": 0.605,
+        "headline_fidelity": 0.378,
+        "objectivity": 0.856,
+        "transparency": 0.55
       },
-      "loaded_per_100w": 3.732,
+      "loaded_per_100w": 4.264,
       "top_charged_terms": [
         "rioter",
         "chaos",
         "illegal immigrant",
         "flood",
-        "mob"
+        "shocking"
       ]
     },
     {
       "outlet": "The Evening Bugle",
-      "score": 46.0,
-      "text_score": 46.0,
+      "score": 44.7,
+      "text_score": 44.7,
       "prior": null,
-      "articles": 2,
+      "articles": 3,
       "full_text_share": 1.0,
       "components": {
-        "sourcing": 0.291,
-        "neutral_language": 0.082,
+        "sourcing": 0.194,
+        "neutral_language": 0.057,
         "framing_consensus": 0.472,
-        "corroboration": 0.821,
-        "specificity": 0.822,
-        "headline_fidelity": 0.327,
-        "objectivity": 0.52,
+        "corroboration": 0.825,
+        "specificity": 0.708,
+        "headline_fidelity": 0.218,
+        "objectivity": 0.347,
         "transparency": 0.45
       },
-      "loaded_per_100w": 5.103,
+      "loaded_per_100w": 5.526,
       "top_charged_terms": [
+        "furious",
         "border crisis",
         "jaw-dropping",
         "crater",
-        "nosedive",
-        "shocking"
+        "nosedive"
       ]
     }
   ],
@@ -2168,10 +2168,10 @@
       "keywords": [
         "police",
         "officers",
-        "port calder",
-        "reyes",
         "square",
-        "tax"
+        "harbor",
+        "port",
+        "calder"
       ],
       "outlets": [
         "Coastal Dispatch",
@@ -2182,22 +2182,22 @@
       ],
       "n_articles": 5,
       "multi_outlet": true,
-      "confidence": 0.774,
+      "confidence": 0.751,
       "agreement": {
-        "semantic": 0.5,
-        "keywords": 1.0,
-        "entities": 1.0,
+        "semantic": 0.6,
+        "keywords": 0.9,
+        "entities": 0.9,
         "phrasing": 0.7
       },
       "cohesion": {
-        "semantic": 0.194,
-        "keywords": 0.193,
-        "entities": 0.469,
-        "phrasing": 0.058,
-        "word_choice": 0.238,
-        "framing": 0.583,
-        "style": 0.714,
-        "tone": 0.669
+        "semantic": 0.192,
+        "keywords": 0.192,
+        "entities": 0.439,
+        "phrasing": 0.056,
+        "word_choice": 0.237,
+        "framing": 0.45,
+        "style": 0.786,
+        "tone": 0.632
       },
       "articles": [
         0,
@@ -2647,13 +2647,21 @@
           }
         ],
         "consensus_entities": [
-          "port calder",
           "dana reyes",
-          "martin oyelaran",
+          "port calder",
           "harbor square",
-          "ines halloran",
-          "samir kostas"
+          "martin oyelaran",
+          "samir kostas",
+          "ines halloran"
         ],
+        "entity_display": {
+          "dana reyes": "Dana Reyes",
+          "port calder": "Port Calder",
+          "harbor square": "Harbor Square",
+          "martin oyelaran": "Martin Oyelaran",
+          "samir kostas": "Samir Kostas",
+          "ines halloran": "Ines Halloran"
+        },
         "figures": [
           {
             "figure": "officer injured",
@@ -2692,162 +2700,526 @@
           "b": 4,
           "fused": 0.999,
           "similarity": {
-            "semantic": 0.36,
-            "keywords": 0.355,
-            "entities": 0.599,
+            "semantic": 0.378,
+            "keywords": 0.378,
+            "entities": 0.582,
             "phrasing": 0.152,
-            "word_choice": 0.646,
-            "framing": 0.849,
-            "style": 0.676,
-            "tone": 0.775
+            "word_choice": 0.649,
+            "framing": 0.76,
+            "style": 0.792,
+            "tone": 0.767
           }
         },
         {
           "a": 0,
           "b": 3,
-          "fused": 0.993,
+          "fused": 0.992,
           "similarity": {
-            "semantic": 0.302,
-            "keywords": 0.297,
-            "entities": 0.505,
+            "semantic": 0.295,
+            "keywords": 0.295,
+            "entities": 0.507,
             "phrasing": 0.114,
-            "word_choice": 0.376,
-            "framing": 0.928,
-            "style": 0.746,
-            "tone": 0.939
+            "word_choice": 0.38,
+            "framing": 0.891,
+            "style": 0.771,
+            "tone": 0.937
           }
         },
         {
           "a": 3,
           "b": 4,
-          "fused": 0.975,
+          "fused": 0.971,
           "similarity": {
-            "semantic": 0.254,
-            "keywords": 0.246,
-            "entities": 0.647,
-            "phrasing": 0.084,
-            "word_choice": 0.18,
-            "framing": 0.799,
-            "style": 0.832,
-            "tone": 0.938
+            "semantic": 0.247,
+            "keywords": 0.247,
+            "entities": 0.656,
+            "phrasing": 0.082,
+            "word_choice": 0.179,
+            "framing": 0.69,
+            "style": 0.915,
+            "tone": 0.935
           }
         },
         {
           "a": 2,
           "b": 3,
-          "fused": 0.9,
+          "fused": 0.885,
           "similarity": {
-            "semantic": 0.195,
-            "keywords": 0.198,
-            "entities": 0.501,
-            "phrasing": 0.064,
-            "word_choice": 0.272,
-            "framing": 0.546,
-            "style": 0.909,
-            "tone": 0.489
+            "semantic": 0.189,
+            "keywords": 0.189,
+            "entities": 0.493,
+            "phrasing": 0.062,
+            "word_choice": 0.27,
+            "framing": 0.402,
+            "style": 0.921,
+            "tone": 0.475
           }
         },
         {
           "a": 0,
           "b": 2,
-          "fused": 0.84,
+          "fused": 0.83,
           "similarity": {
-            "semantic": 0.173,
-            "keywords": 0.176,
-            "entities": 0.617,
-            "phrasing": 0.056,
-            "word_choice": 0.116,
-            "framing": 0.531,
-            "style": 0.833,
-            "tone": 0.301
+            "semantic": 0.17,
+            "keywords": 0.17,
+            "entities": 0.599,
+            "phrasing": 0.053,
+            "word_choice": 0.106,
+            "framing": 0.365,
+            "style": 0.86,
+            "tone": 0.286
           }
         },
         {
           "a": 2,
           "b": 4,
-          "fused": 0.737,
+          "fused": 0.725,
           "similarity": {
-            "semantic": 0.15,
-            "keywords": 0.153,
-            "entities": 0.527,
-            "phrasing": 0.036,
-            "word_choice": 0.063,
-            "framing": 0.515,
-            "style": 0.873,
-            "tone": 0.705
+            "semantic": 0.151,
+            "keywords": 0.151,
+            "entities": 0.486,
+            "phrasing": 0.031,
+            "word_choice": 0.057,
+            "framing": 0.348,
+            "style": 0.927,
+            "tone": 0.694
           }
         },
         {
           "a": 1,
           "b": 4,
-          "fused": 0.732,
+          "fused": 0.709,
           "similarity": {
-            "semantic": 0.15,
-            "keywords": 0.152,
-            "entities": 0.387,
-            "phrasing": 0.034,
-            "word_choice": 0.157,
-            "framing": 0.494,
-            "style": 0.494,
-            "tone": 0.705
+            "semantic": 0.147,
+            "keywords": 0.147,
+            "entities": 0.333,
+            "phrasing": 0.031,
+            "word_choice": 0.159,
+            "framing": 0.348,
+            "style": 0.653,
+            "tone": 0.618
           }
         },
         {
           "a": 0,
           "b": 1,
-          "fused": 0.665,
+          "fused": 0.65,
           "similarity": {
-            "semantic": 0.141,
-            "keywords": 0.142,
-            "entities": 0.37,
-            "phrasing": 0.022,
-            "word_choice": 0.268,
-            "framing": 0.407,
-            "style": 0.517,
-            "tone": 0.72
+            "semantic": 0.139,
+            "keywords": 0.139,
+            "entities": 0.327,
+            "phrasing": 0.019,
+            "word_choice": 0.273,
+            "framing": 0.251,
+            "style": 0.588,
+            "tone": 0.631
           }
         },
         {
           "a": 1,
           "b": 2,
-          "fused": 0.478,
+          "fused": 0.43,
           "similarity": {
-            "semantic": 0.101,
-            "keywords": 0.102,
-            "entities": 0.376,
-            "phrasing": 0.011,
-            "word_choice": 0.107,
-            "framing": 0.365,
-            "style": 0.663,
-            "tone": 0.359
+            "semantic": 0.092,
+            "keywords": 0.092,
+            "entities": 0.299,
+            "phrasing": 0.006,
+            "word_choice": 0.094,
+            "framing": 0.189,
+            "style": 0.757,
+            "tone": 0.307
           }
         },
         {
           "a": 1,
           "b": 3,
-          "fused": 0.424,
+          "fused": 0.314,
           "similarity": {
-            "semantic": 0.112,
-            "keywords": 0.113,
-            "entities": 0.164,
-            "phrasing": 0.012,
-            "word_choice": 0.198,
-            "framing": 0.4,
-            "style": 0.601,
-            "tone": 0.759
+            "semantic": 0.108,
+            "keywords": 0.108,
+            "entities": 0.108,
+            "phrasing": 0.007,
+            "word_choice": 0.203,
+            "framing": 0.258,
+            "style": 0.681,
+            "tone": 0.668
           }
         }
-      ]
+      ],
+      "summary": [
+        {
+          "text": "Three people died in Port Calder on Saturday after police and demonstrators clashed in Harbor Square, city officials said.",
+          "article": 0,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "Two of the three people who died were struck by live rounds, according to the city's chief medical examiner, Dr. Ines Halloran.",
+          "article": 0,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "Police Chief Martin Oyelaran acknowledged that officers fired live rounds during the clashes in Harbor Square.",
+          "article": 4,
+          "outlet": "Coastal Dispatch"
+        }
+      ],
+      "neutral_headline": "Three dead after police and demonstrators clash in Port Calder",
+      "importance": 94.8,
+      "hype": {
+        "score": 42.2,
+        "overblown": false,
+        "parts": {
+          "heat": 0.785,
+          "vs_day": 0.0,
+          "headlines": 0.715,
+          "speculation": 0.332,
+          "opinion": 0.2,
+          "thin_facts": 0.189
+        },
+        "reasons": [
+          "Very loaded coverage: 2.3 charged words per 100",
+          "Headlines are more dramatic than the articles under them",
+          "Pushed hardest by Lakeview Ledger (6.6 loaded words per 100)",
+          "Pushed hardest by Northgate Herald (4.5 loaded words per 100)"
+        ],
+        "pushers": [
+          {
+            "outlet": "Lakeview Ledger",
+            "why": "6.6 loaded words per 100"
+          },
+          {
+            "outlet": "Northgate Herald",
+            "why": "4.5 loaded words per 100"
+          }
+        ],
+        "facts": 10,
+        "heat": 2.31,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.86,
+        "heavy": true,
+        "notes": [
+          "Lakeview Ledger's wording casts the people involved more sympathetically (massacre, slaughter).",
+          "Northgate Herald's wording casts the people involved more negatively (thug, mob).",
+          "Northgate Herald's wording casts the people involved more negatively (riot, unrest).",
+          "Lakeview Ledger used more charged words (massacre, slaughter) than the other outlets (who mostly used 'die').",
+          "Northgate Herald used more charged words (thug, mob) than the other outlets (who mostly used 'demonstrator').",
+          "Northgate Herald used more charged words (riot, unrest) than the other outlets (who mostly used 'protest')."
+        ]
+      }
     },
     {
       "id": 2,
-      "headline": "Central bank lifts rate to 5.25% to fight inflation",
+      "headline": "Minister's microphone cuts out briefly during Port Calder speech",
+      "keywords": [
+        "microphone",
+        "speech",
+        "reyes",
+        "cut",
+        "minister",
+        "silenced"
+      ],
+      "outlets": [
+        "Coastal Dispatch",
+        "Meridian Wire",
+        "Northgate Herald",
+        "The Evening Bugle"
+      ],
+      "n_articles": 5,
+      "multi_outlet": true,
+      "confidence": 0.68,
+      "agreement": {
+        "semantic": 0.4,
+        "keywords": 0.8,
+        "entities": 1.0,
+        "phrasing": 0.8
+      },
+      "cohesion": {
+        "semantic": 0.157,
+        "keywords": 0.157,
+        "entities": 0.423,
+        "phrasing": 0.061,
+        "word_choice": 0.167,
+        "framing": 0.756,
+        "style": 0.343,
+        "tone": 0.658
+      },
+      "articles": [
+        15,
+        19,
+        17,
+        16,
+        18
+      ],
+      "most_reliable": 15,
+      "comparison": {
+        "outlets": [
+          "Coastal Dispatch",
+          "Meridian Wire",
+          "Northgate Herald",
+          "The Evening Bugle"
+        ],
+        "axes": [
+          {
+            "axis": "attribution",
+            "label": "Reporting what people said",
+            "question": "Which verb did the outlet use to report a statement?",
+            "rows": {
+              "Coastal Dispatch": {
+                "terms": {
+                  "according to": 1,
+                  "say": 1
+                },
+                "mean_charge": 0.0,
+                "mean_valence": 0.0,
+                "mean_agency": 0.0,
+                "mean_certainty": 0.0,
+                "headline_terms": []
+              },
+              "Meridian Wire": {
+                "terms": {
+                  "say": 4
+                },
+                "mean_charge": 0.0,
+                "mean_valence": 0.0,
+                "mean_agency": 0.0,
+                "mean_certainty": 0.0,
+                "headline_terms": []
+              },
+              "Northgate Herald": {
+                "terms": {
+                  "say": 2
+                },
+                "mean_charge": 0.0,
+                "mean_valence": 0.0,
+                "mean_agency": 0.0,
+                "mean_certainty": 0.0,
+                "headline_terms": []
+              }
+            },
+            "consensus_term": "say",
+            "neutral_term": "according to",
+            "spread": 0.0,
+            "notes": []
+          }
+        ],
+        "consensus_entities": [
+          "port calder",
+          "dana reyes",
+          "chamber of commerce"
+        ],
+        "entity_display": {
+          "port calder": "Port Calder",
+          "dana reyes": "Dana Reyes",
+          "chamber of commerce": "Chamber of Commerce"
+        },
+        "figures": []
+      },
+      "pairs": [
+        {
+          "a": 15,
+          "b": 19,
+          "fused": 0.998,
+          "similarity": {
+            "semantic": 0.354,
+            "keywords": 0.354,
+            "entities": 0.788,
+            "phrasing": 0.135,
+            "word_choice": 0.464,
+            "framing": 1.0,
+            "style": 0.646,
+            "tone": 0.39
+          }
+        },
+        {
+          "a": 16,
+          "b": 18,
+          "fused": 0.766,
+          "similarity": {
+            "semantic": 0.158,
+            "keywords": 0.158,
+            "entities": 0.219,
+            "phrasing": 0.09,
+            "word_choice": 0.0,
+            "framing": 0.782,
+            "style": 0.152,
+            "tone": 0.437
+          }
+        },
+        {
+          "a": 15,
+          "b": 17,
+          "fused": 0.703,
+          "similarity": {
+            "semantic": 0.14,
+            "keywords": 0.14,
+            "entities": 0.665,
+            "phrasing": 0.039,
+            "word_choice": 0.35,
+            "framing": 0.704,
+            "style": 0.42,
+            "tone": 0.995
+          }
+        },
+        {
+          "a": 15,
+          "b": 16,
+          "fused": 0.68,
+          "similarity": {
+            "semantic": 0.151,
+            "keywords": 0.151,
+            "entities": 0.248,
+            "phrasing": 0.018,
+            "word_choice": 0.382,
+            "framing": 0.702,
+            "style": 0.499,
+            "tone": 1.0
+          }
+        },
+        {
+          "a": 17,
+          "b": 19,
+          "fused": 0.674,
+          "similarity": {
+            "semantic": 0.126,
+            "keywords": 0.126,
+            "entities": 0.845,
+            "phrasing": 0.094,
+            "word_choice": 0.162,
+            "framing": 0.707,
+            "style": 0.449,
+            "tone": 0.445
+          }
+        },
+        {
+          "a": 16,
+          "b": 19,
+          "fused": 0.67,
+          "similarity": {
+            "semantic": 0.127,
+            "keywords": 0.127,
+            "entities": 0.315,
+            "phrasing": 0.057,
+            "word_choice": 0.178,
+            "framing": 0.705,
+            "style": 0.375,
+            "tone": 0.394
+          }
+        },
+        {
+          "a": 17,
+          "b": 18,
+          "fused": 0.582,
+          "similarity": {
+            "semantic": 0.11,
+            "keywords": 0.11,
+            "entities": 0.308,
+            "phrasing": 0.045,
+            "word_choice": 0.0,
+            "framing": 0.729,
+            "style": 0.192,
+            "tone": 0.49
+          }
+        },
+        {
+          "a": 18,
+          "b": 19,
+          "fused": 0.46,
+          "similarity": {
+            "semantic": 0.088,
+            "keywords": 0.088,
+            "entities": 0.21,
+            "phrasing": 0.053,
+            "word_choice": 0.0,
+            "framing": 0.764,
+            "style": 0.136,
+            "tone": 0.997
+          }
+        },
+        {
+          "a": 15,
+          "b": 18,
+          "fused": 0.324,
+          "similarity": {
+            "semantic": 0.089,
+            "keywords": 0.089,
+            "entities": 0.165,
+            "phrasing": 0.008,
+            "word_choice": 0.0,
+            "framing": 0.756,
+            "style": 0.109,
+            "tone": 0.433
+          }
+        }
+      ],
+      "summary": [
+        {
+          "text": "Interior Minister Dana Reyes's microphone stopped working for about 10 seconds during a speech at the Port Calder Chamber of Commerce on Tuesday, event organizers said.",
+          "article": 15,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "Organizers said a loose cable caused the fault and that the microphone was working again within a minute.",
+          "article": 15,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "Reyes continued her remarks on the regional fuel tax after the interruption.",
+          "article": 15,
+          "outlet": "Meridian Wire"
+        }
+      ],
+      "neutral_headline": "Minister's microphone cuts out briefly during Port Calder speech",
+      "importance": 31.2,
+      "hype": {
+        "score": 63.8,
+        "overblown": true,
+        "parts": {
+          "heat": 0.97,
+          "vs_day": 0.241,
+          "headlines": 0.835,
+          "speculation": 0.652,
+          "opinion": 0.2,
+          "thin_facts": 0.607
+        },
+        "reasons": [
+          "Very loaded coverage: 5.3 charged words per 100",
+          "Headlines are more dramatic than the articles under them",
+          "Thin on facts: only 3 confirmed details across 5 articles",
+          "Leans on speculation and unnamed sources",
+          "Pushed hardest by The Evening Bugle (10.3 loaded words per 100)",
+          "Pushed hardest by Northgate Herald (8.0 loaded words per 100, 2 pieces)"
+        ],
+        "pushers": [
+          {
+            "outlet": "The Evening Bugle",
+            "why": "10.3 loaded words per 100"
+          },
+          {
+            "outlet": "Northgate Herald",
+            "why": "8.0 loaded words per 100, 2 pieces"
+          }
+        ],
+        "facts": 3,
+        "heat": 5.26,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.0,
+        "heavy": false,
+        "notes": []
+      }
+    },
+    {
+      "id": 3,
+      "headline": "Veloria central bank raises key rate to 5.25%; shares fall",
       "keywords": [
         "bank",
         "central",
         "rate",
+        "increase",
         "inflation",
-        "key",
         "andrada"
       ],
       "outlets": [
@@ -2858,7 +3230,7 @@
       ],
       "n_articles": 4,
       "multi_outlet": true,
-      "confidence": 0.908,
+      "confidence": 0.915,
       "agreement": {
         "semantic": 1.0,
         "keywords": 1.0,
@@ -2866,14 +3238,14 @@
         "phrasing": 0.833
       },
       "cohesion": {
-        "semantic": 0.394,
-        "keywords": 0.257,
-        "entities": 0.28,
-        "phrasing": 0.107,
-        "word_choice": 0.077,
-        "framing": 0.825,
-        "style": 0.43,
-        "tone": 0.528
+        "semantic": 0.385,
+        "keywords": 0.27,
+        "entities": 0.29,
+        "phrasing": 0.111,
+        "word_choice": 0.075,
+        "framing": 0.809,
+        "style": 0.565,
+        "tone": 0.458
       },
       "articles": [
         5,
@@ -3030,110 +3402,175 @@
           "clara osei",
           "veloria"
         ],
+        "entity_display": {
+          "vx-40": "VX-40",
+          "paul andrada": "Paul Andrada",
+          "halden securities": "Halden Securities",
+          "clara osei": "Clara Osei",
+          "veloria": "Veloria"
+        },
         "figures": []
       },
       "pairs": [
         {
+          "a": 5,
+          "b": 7,
+          "fused": 0.996,
+          "similarity": {
+            "semantic": 0.99,
+            "keywords": 0.461,
+            "entities": 0.304,
+            "phrasing": 0.289,
+            "word_choice": 0.339,
+            "framing": 0.992,
+            "style": 0.858,
+            "tone": 0.412
+          }
+        },
+        {
           "a": 6,
           "b": 7,
-          "fused": 0.998,
+          "fused": 0.995,
           "similarity": {
-            "semantic": 0.358,
+            "semantic": 0.32,
             "keywords": 0.29,
-            "entities": 0.41,
-            "phrasing": 0.105,
-            "word_choice": 0.06,
-            "framing": 0.928,
-            "style": 0.637,
+            "entities": 0.417,
+            "phrasing": 0.109,
+            "word_choice": 0.055,
+            "framing": 0.902,
+            "style": 0.683,
             "tone": 1.0
           }
         },
         {
           "a": 5,
-          "b": 7,
-          "fused": 0.995,
-          "similarity": {
-            "semantic": 0.991,
-            "keywords": 0.434,
-            "entities": 0.295,
-            "phrasing": 0.282,
-            "word_choice": 0.34,
-            "framing": 0.995,
-            "style": 0.763,
-            "tone": 0.54
-          }
-        },
-        {
-          "a": 5,
           "b": 6,
-          "fused": 0.959,
+          "fused": 0.966,
           "similarity": {
-            "semantic": 0.352,
-            "keywords": 0.284,
-            "entities": 0.213,
-            "phrasing": 0.159,
-            "word_choice": 0.064,
-            "framing": 0.934,
-            "style": 0.807,
-            "tone": 0.54
-          }
-        },
-        {
-          "a": 7,
-          "b": 8,
-          "fused": 0.902,
-          "similarity": {
-            "semantic": 0.256,
-            "keywords": 0.168,
-            "entities": 0.219,
-            "phrasing": 0.041,
-            "word_choice": 0.0,
-            "framing": 0.651,
-            "style": 0.108,
-            "tone": 0.433
+            "semantic": 0.375,
+            "keywords": 0.305,
+            "entities": 0.221,
+            "phrasing": 0.164,
+            "word_choice": 0.058,
+            "framing": 0.911,
+            "style": 0.817,
+            "tone": 0.412
           }
         },
         {
           "a": 6,
           "b": 8,
-          "fused": 0.9,
+          "fused": 0.895,
           "similarity": {
-            "semantic": 0.225,
-            "keywords": 0.213,
-            "entities": 0.374,
-            "phrasing": 0.03,
+            "semantic": 0.216,
+            "keywords": 0.216,
+            "entities": 0.392,
+            "phrasing": 0.033,
             "word_choice": 0.0,
-            "framing": 0.788,
-            "style": 0.133,
-            "tone": 0.433
+            "framing": 0.786,
+            "style": 0.365,
+            "tone": 0.393
+          }
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "fused": 0.859,
+          "similarity": {
+            "semantic": 0.202,
+            "keywords": 0.173,
+            "entities": 0.228,
+            "phrasing": 0.043,
+            "word_choice": 0.0,
+            "framing": 0.628,
+            "style": 0.299,
+            "tone": 0.393
           }
         },
         {
           "a": 5,
           "b": 8,
-          "fused": 0.694,
+          "fused": 0.78,
           "similarity": {
-            "semantic": 0.179,
-            "keywords": 0.153,
-            "entities": 0.168,
-            "phrasing": 0.027,
+            "semantic": 0.206,
+            "keywords": 0.177,
+            "entities": 0.176,
+            "phrasing": 0.029,
             "word_choice": 0.0,
-            "framing": 0.655,
-            "style": 0.134,
-            "tone": 0.225
+            "framing": 0.635,
+            "style": 0.365,
+            "tone": 0.138
           }
         }
-      ]
+      ],
+      "summary": [
+        {
+          "text": "Veloria's central bank increased its key interest rate to 5.25% on Thursday, up half a percentage point, citing inflation of 6.8%.",
+          "article": 7,
+          "outlet": "Summit Daily Post"
+        },
+        {
+          "text": "Governor Paul Andrada said inflation of 6.8% remained too high.",
+          "article": 5,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "The VX-40 stock index fell 2.1% after the decision, and the yield on 10-year government bonds rose to 4.9%.",
+          "article": 5,
+          "outlet": "Meridian Wire"
+        }
+      ],
+      "neutral_headline": "Veloria central bank raises key rate to 5.25%; shares fall",
+      "importance": 61.0,
+      "hype": {
+        "score": 43.8,
+        "overblown": false,
+        "parts": {
+          "heat": 0.921,
+          "vs_day": 0.082,
+          "headlines": 0.499,
+          "speculation": 0.0,
+          "opinion": 0.25,
+          "thin_facts": 0.353
+        },
+        "reasons": [
+          "Very loaded coverage: 3.8 charged words per 100",
+          "Thin on facts: only 5 confirmed details across 4 articles",
+          "Pushed hardest by The Evening Bugle (11.2 loaded words per 100)",
+          "Pushed hardest by Coastal Dispatch (4.0 loaded words per 100)"
+        ],
+        "pushers": [
+          {
+            "outlet": "The Evening Bugle",
+            "why": "11.2 loaded words per 100"
+          },
+          {
+            "outlet": "Coastal Dispatch",
+            "why": "4.0 loaded words per 100"
+          }
+        ],
+        "facts": 5,
+        "heat": 3.8,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.9,
+        "heavy": true,
+        "notes": [
+          "Coastal Dispatch used more charged words (plunge, tumble) than the other outlets (who mostly used 'fall').",
+          "The Evening Bugle used more charged words (crater, nosedive) than the other outlets (who mostly used 'plunge')."
+        ]
+      }
     },
     {
-      "id": 3,
+      "id": 4,
       "headline": "About 400 people cross into Veloria at Tessin border point, ministry says",
       "keywords": [
         "tessin",
+        "crossing",
         "border",
         "ministry",
         "arland",
-        "crossing",
         "migrants"
       ],
       "outlets": [
@@ -3144,22 +3581,22 @@
       ],
       "n_articles": 4,
       "multi_outlet": true,
-      "confidence": 0.879,
+      "confidence": 0.911,
       "agreement": {
-        "semantic": 0.833,
+        "semantic": 1.0,
         "keywords": 1.0,
         "entities": 1.0,
         "phrasing": 1.0
       },
       "cohesion": {
-        "semantic": 0.213,
-        "keywords": 0.216,
-        "entities": 0.664,
-        "phrasing": 0.064,
-        "word_choice": 0.185,
-        "framing": 0.632,
-        "style": 0.731,
-        "tone": 0.846
+        "semantic": 0.235,
+        "keywords": 0.235,
+        "entities": 0.674,
+        "phrasing": 0.066,
+        "word_choice": 0.182,
+        "framing": 0.514,
+        "style": 0.793,
+        "tone": 0.82
       },
       "articles": [
         9,
@@ -3419,14 +3856,21 @@
           }
         ],
         "consensus_entities": [
-          "arland",
-          "lena varga",
-          "tessin",
           "interior ministry",
-          "veloria",
+          "arland",
+          "tessin",
+          "lena varga",
           "regional refugee council",
-          "ministry"
+          "veloria"
         ],
+        "entity_display": {
+          "interior ministry": "Interior Ministry",
+          "arland": "Arland",
+          "tessin": "Tessin",
+          "lena varga": "Lena Varga",
+          "regional refugee council": "Regional Refugee Council",
+          "veloria": "Veloria"
+        },
         "figures": [
           {
             "figure": "people crossed",
@@ -3448,129 +3892,156 @@
         {
           "a": 9,
           "b": 11,
-          "fused": 0.997,
+          "fused": 0.999,
           "similarity": {
-            "semantic": 0.34,
-            "keywords": 0.338,
-            "entities": 0.803,
-            "phrasing": 0.168,
-            "word_choice": 0.434,
-            "framing": 0.951,
-            "style": 0.757,
+            "semantic": 0.368,
+            "keywords": 0.367,
+            "entities": 0.812,
+            "phrasing": 0.173,
+            "word_choice": 0.432,
+            "framing": 0.921,
+            "style": 0.844,
             "tone": 0.993
           }
         },
         {
           "a": 9,
           "b": 12,
-          "fused": 0.906,
+          "fused": 0.953,
           "similarity": {
-            "semantic": 0.202,
-            "keywords": 0.213,
-            "entities": 0.488,
-            "phrasing": 0.05,
-            "word_choice": 0.31,
-            "framing": 0.647,
-            "style": 0.828,
-            "tone": 0.986
+            "semantic": 0.237,
+            "keywords": 0.236,
+            "entities": 0.5,
+            "phrasing": 0.052,
+            "word_choice": 0.311,
+            "framing": 0.556,
+            "style": 0.843,
+            "tone": 0.985
           }
         },
         {
           "a": 10,
           "b": 12,
-          "fused": 0.898,
+          "fused": 0.932,
           "similarity": {
-            "semantic": 0.205,
-            "keywords": 0.214,
-            "entities": 0.537,
-            "phrasing": 0.041,
-            "word_choice": 0.031,
-            "framing": 0.564,
-            "style": 0.737,
-            "tone": 0.669
+            "semantic": 0.228,
+            "keywords": 0.228,
+            "entities": 0.548,
+            "phrasing": 0.043,
+            "word_choice": 0.028,
+            "framing": 0.43,
+            "style": 0.834,
+            "tone": 0.619
           }
         },
         {
           "a": 11,
           "b": 12,
-          "fused": 0.865,
+          "fused": 0.906,
           "similarity": {
-            "semantic": 0.185,
-            "keywords": 0.194,
-            "entities": 0.553,
-            "phrasing": 0.045,
+            "semantic": 0.205,
+            "keywords": 0.205,
+            "entities": 0.566,
+            "phrasing": 0.048,
             "word_choice": 0.209,
-            "framing": 0.633,
-            "style": 0.645,
+            "framing": 0.535,
+            "style": 0.715,
             "tone": 0.999
           }
         },
         {
           "a": 9,
           "b": 10,
-          "fused": 0.858,
+          "fused": 0.894,
           "similarity": {
-            "semantic": 0.197,
-            "keywords": 0.193,
-            "entities": 0.772,
-            "phrasing": 0.031,
-            "word_choice": 0.066,
-            "framing": 0.506,
-            "style": 0.664,
-            "tone": 0.739
+            "semantic": 0.215,
+            "keywords": 0.215,
+            "entities": 0.78,
+            "phrasing": 0.032,
+            "word_choice": 0.06,
+            "framing": 0.328,
+            "style": 0.754,
+            "tone": 0.686
           }
         },
         {
           "a": 10,
           "b": 11,
-          "fused": 0.75,
+          "fused": 0.783,
           "similarity": {
-            "semantic": 0.15,
-            "keywords": 0.146,
-            "entities": 0.832,
-            "phrasing": 0.046,
-            "word_choice": 0.06,
-            "framing": 0.494,
-            "style": 0.757,
-            "tone": 0.692
+            "semantic": 0.157,
+            "keywords": 0.157,
+            "entities": 0.837,
+            "phrasing": 0.048,
+            "word_choice": 0.054,
+            "framing": 0.312,
+            "style": 0.768,
+            "tone": 0.641
           }
         }
-      ]
-    },
-    {
-      "id": 4,
-      "headline": "Port Calder Mariners win regional final 3-1",
-      "keywords": [
-        "rovers",
-        "final",
-        "mariners",
-        "regional",
-        "fans attended",
-        "twice"
       ],
-      "outlets": [
-        "Coastal Dispatch"
+      "summary": [
+        {
+          "text": "About 400 people, many of them asylum seekers from neighboring Arland, crossed into Veloria at the Tessin border crossing on Monday, the Interior Ministry said.",
+          "article": 9,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "Ministry spokesperson Lena Varga said border officials had registered the arrivals and moved families with young children to a reception center in Tessin.",
+          "article": 9,
+          "outlet": "Meridian Wire"
+        },
+        {
+          "text": "The Regional Refugee Council said arrivals at Tessin had roughly doubled since October, as fighting in eastern Arland has displaced thousands.",
+          "article": 9,
+          "outlet": "Meridian Wire"
+        }
       ],
-      "n_articles": 1,
-      "multi_outlet": false,
-      "confidence": 0.0,
-      "agreement": {},
-      "cohesion": {},
-      "articles": [
-        13
-      ],
-      "most_reliable": 13
+      "neutral_headline": "About 400 people cross into Veloria at Tessin border point, ministry says",
+      "importance": 61.0,
+      "hype": {
+        "score": 42.1,
+        "overblown": false,
+        "parts": {
+          "heat": 0.697,
+          "vs_day": 0.0,
+          "headlines": 0.744,
+          "speculation": 0.733,
+          "opinion": 0.0,
+          "thin_facts": 0.189
+        },
+        "reasons": [
+          "Very loaded coverage: 1.8 charged words per 100",
+          "Headlines are more dramatic than the articles under them",
+          "Leans on speculation and unnamed sources"
+        ],
+        "pushers": [],
+        "facts": 8,
+        "heat": 1.79,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.9,
+        "heavy": true,
+        "notes": [
+          "Lakeview Ledger's wording casts the people involved more sympathetically (exodus).",
+          "Northgate Herald's wording casts the people involved more negatively (invasion, flood).",
+          "Northgate Herald's wording casts the people involved more negatively (illegal alien, illegal immigrant).",
+          "Northgate Herald used more charged words (invasion, flood) than the other outlets (who mostly used 'arrivals').",
+          "Northgate Herald used more charged words (illegal alien, illegal immigrant) than the other outlets (who mostly used 'refugee')."
+        ]
+      }
     },
     {
       "id": 5,
       "headline": "Storm expected to bring heavy rain to Veloria's north coast",
       "keywords": [
-        "coast",
         "rain",
-        "expected bring",
+        "coast",
+        "storm expected",
         "veloria north",
-        "storm",
-        "weather"
+        "service",
+        "expected bring"
       ],
       "outlets": [
         "Summit Daily Post"
@@ -3583,7 +4054,113 @@
       "articles": [
         14
       ],
-      "most_reliable": 14
+      "most_reliable": 14,
+      "summary": [
+        {
+          "text": "A winter storm is expected to bring up to 120 millimeters of rain to Veloria's north coast from Tuesday, the national weather service said.",
+          "article": 14,
+          "outlet": "Summit Daily Post"
+        },
+        {
+          "text": "Forecaster Liam Bergstrom said the heaviest rain would fall overnight Tuesday, with wind gusts of up to 90 kilometers per hour along the coast.",
+          "article": 14,
+          "outlet": "Summit Daily Post"
+        },
+        {
+          "text": "Ferry services between Port Calder and the northern islands may be suspended, the operator said.",
+          "article": 14,
+          "outlet": "Summit Daily Post"
+        }
+      ],
+      "neutral_headline": "Storm expected to bring heavy rain to Veloria's north coast",
+      "importance": 16.4,
+      "hype": {
+        "score": 0.3,
+        "overblown": false,
+        "parts": {
+          "heat": 0.0,
+          "vs_day": 0.0,
+          "headlines": 0.0,
+          "speculation": 0.0,
+          "opinion": 0.0,
+          "thin_facts": 0.016
+        },
+        "reasons": [],
+        "pushers": [],
+        "facts": 5,
+        "heat": 0.0,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.0,
+        "heavy": false,
+        "notes": []
+      }
+    },
+    {
+      "id": 6,
+      "headline": "Port Calder Mariners win regional final 3-1",
+      "keywords": [
+        "final",
+        "calder mariners",
+        "rovers",
+        "regional",
+        "scored twice",
+        "attended game"
+      ],
+      "outlets": [
+        "Coastal Dispatch"
+      ],
+      "n_articles": 1,
+      "multi_outlet": false,
+      "confidence": 0.0,
+      "agreement": {},
+      "cohesion": {},
+      "articles": [
+        13
+      ],
+      "most_reliable": 13,
+      "summary": [
+        {
+          "text": "The Port Calder Mariners won the Northern Regional Cup final 3-1 against the Halden Rovers on Sunday, their first title in eleven years.",
+          "article": 13,
+          "outlet": "Coastal Dispatch"
+        },
+        {
+          "text": "Striker Elena Duarte scored twice in the second half after the Rovers took an early lead.",
+          "article": 13,
+          "outlet": "Coastal Dispatch"
+        },
+        {
+          "text": "More than 18,000 fans attended the game at Seafront Stadium.",
+          "article": 13,
+          "outlet": "Coastal Dispatch"
+        }
+      ],
+      "neutral_headline": "Port Calder Mariners win regional final 3-1",
+      "importance": 16.4,
+      "hype": {
+        "score": 0.0,
+        "overblown": false,
+        "parts": {
+          "heat": 0.0,
+          "vs_day": 0.0,
+          "headlines": 0.0,
+          "speculation": 0.0,
+          "opinion": 0.0,
+          "thin_facts": 0.001
+        },
+        "reasons": [],
+        "pushers": [],
+        "facts": 8,
+        "heat": 0.0,
+        "day_baseline": 3.06
+      },
+      "slant": {
+        "spread": 0.0,
+        "heavy": false,
+        "notes": []
+      }
     }
   ],
   "articles": [
@@ -6035,7 +6612,7 @@
             "text": "Word choices in line with other outlets covering the story."
           }
         ],
-        "story": 2
+        "story": 3
       }
     },
     {
@@ -6293,7 +6870,7 @@
             "text": "Headline is more charged than the article body."
           }
         ],
-        "story": 2
+        "story": 3
       }
     },
     {
@@ -6508,7 +7085,7 @@
             "text": "83% of its names and figures also appear in other outlets' coverage."
           }
         ],
-        "story": 2
+        "story": 3
       }
     },
     {
@@ -6790,7 +7367,7 @@
             "text": "Opinion / commentary piece (judged by its URL)."
           }
         ],
-        "story": 2
+        "story": 3
       }
     },
     {
@@ -7140,7 +7717,7 @@
             "text": "States what it could not verify or who declined to comment."
           }
         ],
-        "story": 3
+        "story": 4
       }
     },
     {
@@ -7446,7 +8023,7 @@
             "text": "Headline is more charged than the article body."
           }
         ],
-        "story": 3
+        "story": 4
       }
     },
     {
@@ -7725,7 +8302,7 @@
             "text": "89% of its names and figures also appear in other outlets' coverage."
           }
         ],
-        "story": 3
+        "story": 4
       }
     },
     {
@@ -8117,7 +8694,7 @@
             "text": "Reports 600 (people crossed) where 3 other outlets report 400."
           }
         ],
-        "story": 3
+        "story": 4
       }
     },
     {
@@ -8227,7 +8804,7 @@
             "text": "Mostly neutral word choices."
           }
         ],
-        "story": 4
+        "story": 6
       }
     },
     {
@@ -8364,6 +8941,1070 @@
           }
         ],
         "story": 5
+      }
+    },
+    {
+      "index": 15,
+      "id": "100b9a27ab12",
+      "outlet": "Meridian Wire",
+      "title": "Minister's microphone cuts out briefly during Port Calder speech",
+      "url": "https://example.com/meridian-wire/reyes-microphone-fault",
+      "published": "2026-12-08T18:00:00+00:00",
+      "authors": [
+        "Hugo Lindqvist"
+      ],
+      "full_text": true,
+      "words": 86,
+      "is_opinion": false,
+      "excerpt": "Interior Minister Dana Reyes's microphone stopped working for about 10 seconds during a speech at the Port Calder Chamber of Commerce on Tuesday, event organizers said.\n\nOrganizers said a loose cable caused the fault and that the microphone was working again within a minute. Reyes continued her remarks on the regional ...",
+      "framing": {
+        "word_count": 86,
+        "axes": {
+          "attribution": {
+            "count": 4,
+            "terms": {
+              "say": 4
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.0,
+            "voices": {}
+          }
+        },
+        "metrics": {
+          "loaded_per_100w": 0.0,
+          "headline_loaded": 0,
+          "headline_loaded_per_10w": 0.0,
+          "mean_charge_body": 0.0,
+          "mean_charge_headline": 0.0,
+          "hedging_per_100w": 0.0,
+          "anonymous_per_100w": 0.0,
+          "boosters_per_100w": 0.0,
+          "sensational_per_100w": 0.0,
+          "transparency_count": 0.0,
+          "attribution_per_100w": 4.651,
+          "loaded_attribution_per_100w": 0.0,
+          "agentless_share": 0.0,
+          "voiced_mentions": 0.0
+        },
+        "mentions": [
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "said",
+            "sentence": 1,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "said",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "said",
+            "sentence": 4,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "said",
+            "sentence": 5,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          }
+        ]
+      },
+      "style": {
+        "words": 86.0,
+        "sentence_len_mean": 17.2,
+        "sentence_len_sd": 4.445,
+        "word_len_mean": 5.081,
+        "type_token_ratio": 0.674,
+        "quote_share": 0.081,
+        "quotes_count": 1.0,
+        "numbers_per_100w": 1.163,
+        "entities_per_100w": 5.814,
+        "questions_per_100w": 0.0,
+        "exclaims_per_100w": 0.0,
+        "first_person_per_100w": 0.0,
+        "second_person_per_100w": 0.0,
+        "modal_opinion_per_100w": 0.0,
+        "ly_adverbs_per_100w": 0.0,
+        "all_caps_per_100w": 0.0,
+        "tone_positive_per_100w": 0.0,
+        "tone_negative_per_100w": 1.266,
+        "tone_polarity": -1.0,
+        "tone_intensity": 1.266,
+        "headline_question": 0.0,
+        "headline_exclaim": 0.0,
+        "headline_caps": 0.0
+      },
+      "reliability": {
+        "article": 15,
+        "score": 75.1,
+        "raw_score": 93.8,
+        "confidence": 0.57,
+        "components": {
+          "sourcing": 0.992,
+          "neutral_language": 1.0,
+          "framing_consensus": 1.0,
+          "corroboration": 0.893,
+          "specificity": 0.742,
+          "headline_fidelity": 1.0,
+          "objectivity": 1.0,
+          "transparency": 0.65
+        },
+        "reasons": [
+          {
+            "sign": "+",
+            "text": "Mostly neutral word choices."
+          },
+          {
+            "sign": "+",
+            "text": "Word choices in line with other outlets covering the story."
+          },
+          {
+            "sign": "+",
+            "text": "71% of its names and figures also appear in other outlets' coverage."
+          }
+        ],
+        "story": 2
+      }
+    },
+    {
+      "index": 16,
+      "id": "55843d532f64",
+      "outlet": "Northgate Herald",
+      "title": "SILENCED: Minister's mic cut in shocking censorship scandal",
+      "url": "https://example.com/northgate-herald/reyes-silenced-censorship-scandal",
+      "published": "2026-12-08T19:10:00+00:00",
+      "authors": [],
+      "full_text": true,
+      "words": 78,
+      "is_opinion": false,
+      "excerpt": "In a stunning act of censorship, Interior Minister Dana Reyes was silenced on Tuesday when her microphone was cut off in the middle of a speech in Port Calder.\n\nCritics are calling it an outrageous attack on free speech, and the firestorm is only growing. Sources say the shutdown was deliberate.\n\nMake no mistake: this ...",
+      "framing": {
+        "word_count": 78,
+        "axes": {
+          "sensational": {
+            "count": 5,
+            "terms": {
+              "shocking": 1,
+              "stunning": 1,
+              "outrage": 1,
+              "firestorm": 1,
+              "chilling": 1
+            },
+            "headline_terms": [
+              "shocking"
+            ],
+            "mean_charge": 0.84,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.9,
+            "voices": {}
+          },
+          "violence_event": {
+            "count": 1,
+            "terms": {
+              "attack": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.5,
+            "mean_agency": 0.7,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.5,
+            "voices": {}
+          },
+          "attribution": {
+            "count": 1,
+            "terms": {
+              "say": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "hedging": {
+            "count": 1,
+            "terms": {
+              "sources say": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": -0.6,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "boosters": {
+            "count": 1,
+            "terms": {
+              "make no mistake": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.7,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.9,
+            "max_charge": 0.7,
+            "voices": {}
+          }
+        },
+        "metrics": {
+          "loaded_per_100w": 5.769,
+          "headline_loaded": 0.9,
+          "headline_loaded_per_10w": 1.125,
+          "mean_charge_body": 0.25,
+          "mean_charge_headline": 0.9,
+          "hedging_per_100w": 1.282,
+          "anonymous_per_100w": 0.0,
+          "boosters_per_100w": 1.282,
+          "sensational_per_100w": 5.128,
+          "transparency_count": 0.0,
+          "attribution_per_100w": 1.282,
+          "loaded_attribution_per_100w": 0.0,
+          "agentless_share": 0.0,
+          "voiced_mentions": 0.0
+        },
+        "mentions": [
+          {
+            "axis": "sensational",
+            "term": "shocking",
+            "surface": "shocking",
+            "sentence": 0,
+            "in_headline": true,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.9,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "stunning",
+            "surface": "stunning",
+            "sentence": 1,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "violence_event",
+            "term": "attack",
+            "surface": "attack",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.5,
+            "agency": 0.7,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "outrage",
+            "surface": "outrageous",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "firestorm",
+            "surface": "firestorm",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.9,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "say",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "hedging",
+            "term": "sources say",
+            "surface": "sources say",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": -0.6
+          },
+          {
+            "axis": "boosters",
+            "term": "make no mistake",
+            "surface": "make no mistake",
+            "sentence": 4,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.7,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.9
+          },
+          {
+            "axis": "sensational",
+            "term": "chilling",
+            "surface": "chilling",
+            "sentence": 4,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          }
+        ]
+      },
+      "style": {
+        "words": 78.0,
+        "sentence_len_mean": 13.0,
+        "sentence_len_sd": 8.021,
+        "word_len_mean": 4.667,
+        "type_token_ratio": 0.731,
+        "quote_share": 0.0,
+        "quotes_count": 0.0,
+        "numbers_per_100w": 0.0,
+        "entities_per_100w": 3.846,
+        "questions_per_100w": 1.282,
+        "exclaims_per_100w": 0.0,
+        "first_person_per_100w": 0.0,
+        "second_person_per_100w": 0.0,
+        "modal_opinion_per_100w": 0.0,
+        "ly_adverbs_per_100w": 0.0,
+        "all_caps_per_100w": 0.0,
+        "tone_positive_per_100w": 0.0,
+        "tone_negative_per_100w": 1.282,
+        "tone_polarity": -1.0,
+        "tone_intensity": 1.282,
+        "headline_question": 0.0,
+        "headline_exclaim": 0.0,
+        "headline_caps": 1.0
+      },
+      "reliability": {
+        "article": 16,
+        "score": 49.4,
+        "raw_score": 48.9,
+        "confidence": 0.52,
+        "components": {
+          "sourcing": 0.551,
+          "neutral_language": 0.011,
+          "framing_consensus": 1.0,
+          "corroboration": 0.75,
+          "specificity": 0.473,
+          "headline_fidelity": 0.24,
+          "objectivity": 0.425,
+          "transparency": 0.45
+        },
+        "reasons": [
+          {
+            "sign": "-",
+            "text": "Charged wording: 'chilling', 'firestorm', 'make no mistake', 'outrageous', 'shocking', 'stunning'."
+          },
+          {
+            "sign": "+",
+            "text": "Word choices in line with other outlets covering the story."
+          },
+          {
+            "sign": "+",
+            "text": "60% of its names and figures also appear in other outlets' coverage."
+          },
+          {
+            "sign": "-",
+            "text": "Headline is more charged than the article body."
+          }
+        ],
+        "story": 2
+      }
+    },
+    {
+      "index": 17,
+      "id": "89679ae11bad",
+      "outlet": "Northgate Herald",
+      "title": "Mic-gate: outrage grows as questions mount over Reyes censorship",
+      "url": "https://example.com/northgate-herald/mic-gate-outrage-grows",
+      "published": "2026-12-08T22:30:00+00:00",
+      "authors": [],
+      "full_text": true,
+      "words": 68,
+      "is_opinion": false,
+      "excerpt": "The firestorm over the silencing of Interior Minister Dana Reyes, whose microphone was cut off during a speech in Port Calder on Tuesday, grew on Tuesday night, with critics demanding answers from the Chamber of Commerce.\n\nInsiders reportedly say the microphone was deliberately switched off. The shocking incident has s...",
+      "framing": {
+        "word_count": 68,
+        "axes": {
+          "sensational": {
+            "count": 4,
+            "terms": {
+              "outrage": 1,
+              "firestorm": 1,
+              "shocking": 1,
+              "furious": 1
+            },
+            "headline_terms": [
+              "outrage"
+            ],
+            "mean_charge": 0.85,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.9,
+            "voices": {}
+          },
+          "attribution": {
+            "count": 1,
+            "terms": {
+              "say": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "hedging": {
+            "count": 1,
+            "terms": {
+              "reportedly": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": -0.6,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "anonymous_sources": {
+            "count": 1,
+            "terms": {
+              "insiders": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": -0.4,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "violence_event": {
+            "count": 1,
+            "terms": {
+              "incident": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": -0.6,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.0,
+            "voices": {}
+          },
+          "boosters": {
+            "count": 1,
+            "terms": {
+              "clearly": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.4,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.8,
+            "max_charge": 0.4,
+            "voices": {}
+          }
+        },
+        "metrics": {
+          "loaded_per_100w": 3.824,
+          "headline_loaded": 0.8,
+          "headline_loaded_per_10w": 0.889,
+          "mean_charge_body": 0.0,
+          "mean_charge_headline": 0.8,
+          "hedging_per_100w": 1.471,
+          "anonymous_per_100w": 1.471,
+          "boosters_per_100w": 1.471,
+          "sensational_per_100w": 4.412,
+          "transparency_count": 0.0,
+          "attribution_per_100w": 1.471,
+          "loaded_attribution_per_100w": 0.0,
+          "agentless_share": 0.0,
+          "voiced_mentions": 0.0
+        },
+        "mentions": [
+          {
+            "axis": "sensational",
+            "term": "outrage",
+            "surface": "outrage",
+            "sentence": 0,
+            "in_headline": true,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "firestorm",
+            "surface": "firestorm",
+            "sentence": 1,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.9,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "say",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "hedging",
+            "term": "reportedly",
+            "surface": "reportedly",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": -0.6
+          },
+          {
+            "axis": "anonymous_sources",
+            "term": "insiders",
+            "surface": "insiders",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": -0.4
+          },
+          {
+            "axis": "violence_event",
+            "term": "incident",
+            "surface": "incident",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": -0.6,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "shocking",
+            "surface": "shocking",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.9,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "furious",
+            "surface": "fury",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "boosters",
+            "term": "clearly",
+            "surface": "clearly",
+            "sentence": 4,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.4,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.8
+          }
+        ]
+      },
+      "style": {
+        "words": 68.0,
+        "sentence_len_mean": 13.6,
+        "sentence_len_sd": 11.289,
+        "word_len_mean": 5.118,
+        "type_token_ratio": 0.779,
+        "quote_share": 0.0,
+        "quotes_count": 0.0,
+        "numbers_per_100w": 0.0,
+        "entities_per_100w": 4.412,
+        "questions_per_100w": 0.0,
+        "exclaims_per_100w": 0.0,
+        "first_person_per_100w": 0.0,
+        "second_person_per_100w": 0.0,
+        "modal_opinion_per_100w": 0.0,
+        "ly_adverbs_per_100w": 4.412,
+        "all_caps_per_100w": 0.0,
+        "tone_positive_per_100w": 0.0,
+        "tone_negative_per_100w": 1.471,
+        "tone_polarity": -1.0,
+        "tone_intensity": 1.471,
+        "headline_question": 0.0,
+        "headline_exclaim": 0.0,
+        "headline_caps": 0.0
+      },
+      "reliability": {
+        "article": 17,
+        "score": 53.2,
+        "raw_score": 57.0,
+        "confidence": 0.45,
+        "components": {
+          "sourcing": 0.424,
+          "neutral_language": 0.032,
+          "framing_consensus": 1.0,
+          "corroboration": 1.0,
+          "specificity": 0.521,
+          "headline_fidelity": 0.28,
+          "objectivity": 1.0,
+          "transparency": 0.45
+        },
+        "reasons": [
+          {
+            "sign": "-",
+            "text": "Relies on anonymous sources."
+          },
+          {
+            "sign": "-",
+            "text": "Charged wording: 'firestorm', 'fury', 'outrage', 'shocking'."
+          },
+          {
+            "sign": "+",
+            "text": "Word choices in line with other outlets covering the story."
+          },
+          {
+            "sign": "+",
+            "text": "100% of its names and figures also appear in other outlets' coverage."
+          },
+          {
+            "sign": "-",
+            "text": "Headline is more charged than the article body."
+          }
+        ],
+        "story": 2
+      }
+    },
+    {
+      "index": 18,
+      "id": "be4fdff94500",
+      "outlet": "The Evening Bugle",
+      "title": "Outrage! Minister SILENCED mid-speech - is free speech dead?",
+      "url": "https://example.com/evening-bugle/opinion/reyes-silenced-free-speech",
+      "published": "2026-12-08T21:00:00+00:00",
+      "authors": [],
+      "full_text": true,
+      "words": 51,
+      "is_opinion": true,
+      "excerpt": "This is a disgrace. Interior Minister Dana Reyes was brutally cut off mid-speech in Port Calder on Tuesday when her microphone went dead, a chilling sign of where we are headed.\n\nYou should be furious. We cannot let this stand, and we will not stay quiet while our leaders are silenced.",
+      "framing": {
+        "word_count": 51,
+        "axes": {
+          "sensational": {
+            "count": 5,
+            "terms": {
+              "outrage": 1,
+              "disgraceful": 1,
+              "brutal": 1,
+              "chilling": 1,
+              "furious": 1
+            },
+            "headline_terms": [
+              "outrage"
+            ],
+            "mean_charge": 0.81,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.85,
+            "voices": {}
+          }
+        },
+        "metrics": {
+          "loaded_per_100w": 6.373,
+          "headline_loaded": 0.8,
+          "headline_loaded_per_10w": 1.0,
+          "mean_charge_body": 0.0,
+          "mean_charge_headline": 0.8,
+          "hedging_per_100w": 0.0,
+          "anonymous_per_100w": 0.0,
+          "boosters_per_100w": 0.0,
+          "sensational_per_100w": 7.843,
+          "transparency_count": 0.0,
+          "attribution_per_100w": 0.0,
+          "loaded_attribution_per_100w": 0.0,
+          "agentless_share": 0.0,
+          "voiced_mentions": 0.0
+        },
+        "mentions": [
+          {
+            "axis": "sensational",
+            "term": "outrage",
+            "surface": "outrage",
+            "sentence": 0,
+            "in_headline": true,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "disgraceful",
+            "surface": "disgrace",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.85,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "brutal",
+            "surface": "brutally",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "chilling",
+            "surface": "chilling",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "sensational",
+            "term": "furious",
+            "surface": "furious",
+            "sentence": 4,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.8,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          }
+        ]
+      },
+      "style": {
+        "words": 51.0,
+        "sentence_len_mean": 12.75,
+        "sentence_len_sd": 9.575,
+        "word_len_mean": 4.49,
+        "type_token_ratio": 0.902,
+        "quote_share": 0.0,
+        "quotes_count": 0.0,
+        "numbers_per_100w": 0.0,
+        "entities_per_100w": 3.922,
+        "questions_per_100w": 0.0,
+        "exclaims_per_100w": 0.0,
+        "first_person_per_100w": 7.843,
+        "second_person_per_100w": 1.961,
+        "modal_opinion_per_100w": 1.961,
+        "ly_adverbs_per_100w": 1.961,
+        "all_caps_per_100w": 0.0,
+        "tone_positive_per_100w": 0.0,
+        "tone_negative_per_100w": 3.922,
+        "tone_polarity": -1.0,
+        "tone_intensity": 3.922,
+        "headline_question": 1.0,
+        "headline_exclaim": 1.0,
+        "headline_caps": 1.0
+      },
+      "reliability": {
+        "article": 18,
+        "score": 41.1,
+        "raw_score": 23.8,
+        "confidence": 0.34,
+        "components": {
+          "sourcing": 0.0,
+          "neutral_language": 0.006,
+          "corroboration": 0.833,
+          "specificity": 0.48,
+          "headline_fidelity": 0.0,
+          "objectivity": 0.0,
+          "transparency": 0.45
+        },
+        "reasons": [
+          {
+            "sign": "-",
+            "text": "Few attributed statements or quotes."
+          },
+          {
+            "sign": "-",
+            "text": "Charged wording: 'brutally', 'chilling', 'disgrace', 'furious', 'outrage'."
+          },
+          {
+            "sign": "+",
+            "text": "67% of its names and figures also appear in other outlets' coverage."
+          },
+          {
+            "sign": "-",
+            "text": "Headline is more charged than the article body."
+          },
+          {
+            "sign": "-",
+            "text": "Clickbait-style or question headline."
+          },
+          {
+            "sign": "-",
+            "text": "Opinion / commentary piece (judged by its URL)."
+          }
+        ],
+        "story": 2
+      }
+    },
+    {
+      "index": 19,
+      "id": "c8f05d797118",
+      "outlet": "Coastal Dispatch",
+      "title": "Microphone fault briefly interrupts Reyes speech",
+      "url": "https://example.com/coastal-dispatch/microphone-fault-reyes",
+      "published": "2026-12-08T18:45:00+00:00",
+      "authors": [
+        "R. Okafor"
+      ],
+      "full_text": true,
+      "words": 49,
+      "is_opinion": false,
+      "excerpt": "A microphone fault interrupted Interior Minister Dana Reyes for about 10 seconds during a speech in Port Calder on Tuesday.\n\nOrganizers at the Chamber of Commerce blamed a loose cable, according to a statement. The speech resumed shortly afterward, and Reyes's office said it had no concerns about the event.",
+      "framing": {
+        "word_count": 49,
+        "axes": {
+          "attribution": {
+            "count": 2,
+            "terms": {
+              "according to": 1,
+              "say": 1
+            },
+            "headline_terms": [],
+            "mean_charge": 0.0,
+            "mean_agency": 0.0,
+            "mean_valence": 0.0,
+            "mean_certainty": 0.0,
+            "max_charge": 0.0,
+            "voices": {}
+          }
+        },
+        "metrics": {
+          "loaded_per_100w": 0.0,
+          "headline_loaded": 0,
+          "headline_loaded_per_10w": 0.0,
+          "mean_charge_body": 0.0,
+          "mean_charge_headline": 0.0,
+          "hedging_per_100w": 0.0,
+          "anonymous_per_100w": 0.0,
+          "boosters_per_100w": 0.0,
+          "sensational_per_100w": 0.0,
+          "transparency_count": 0.0,
+          "attribution_per_100w": 4.082,
+          "loaded_attribution_per_100w": 0.0,
+          "agentless_share": 0.0,
+          "voiced_mentions": 0.0
+        },
+        "mentions": [
+          {
+            "axis": "attribution",
+            "term": "according to",
+            "surface": "according to",
+            "sentence": 2,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          },
+          {
+            "axis": "attribution",
+            "term": "say",
+            "surface": "said",
+            "sentence": 3,
+            "in_headline": false,
+            "in_quote": false,
+            "voice": "n/a",
+            "charge": 0.0,
+            "agency": 0.0,
+            "valence": 0.0,
+            "certainty": 0.0
+          }
+        ]
+      },
+      "style": {
+        "words": 49.0,
+        "sentence_len_mean": 16.333,
+        "sentence_len_sd": 2.055,
+        "word_len_mean": 5.122,
+        "type_token_ratio": 0.857,
+        "quote_share": 0.0,
+        "quotes_count": 0.0,
+        "numbers_per_100w": 2.041,
+        "entities_per_100w": 8.163,
+        "questions_per_100w": 0.0,
+        "exclaims_per_100w": 0.0,
+        "first_person_per_100w": 0.0,
+        "second_person_per_100w": 0.0,
+        "modal_opinion_per_100w": 0.0,
+        "ly_adverbs_per_100w": 2.041,
+        "all_caps_per_100w": 0.0,
+        "tone_positive_per_100w": 0.0,
+        "tone_negative_per_100w": 4.082,
+        "tone_polarity": -1.0,
+        "tone_intensity": 4.082,
+        "headline_question": 0.0,
+        "headline_exclaim": 0.0,
+        "headline_caps": 0.0
+      },
+      "reliability": {
+        "article": 19,
+        "score": 65.1,
+        "raw_score": 96.4,
+        "confidence": 0.33,
+        "components": {
+          "sourcing": 0.967,
+          "neutral_language": 1.0,
+          "framing_consensus": 1.0,
+          "corroboration": 1.0,
+          "specificity": 0.87,
+          "headline_fidelity": 1.0,
+          "objectivity": 1.0,
+          "transparency": 0.65
+        },
+        "reasons": [
+          {
+            "sign": "+",
+            "text": "Mostly neutral word choices."
+          },
+          {
+            "sign": "+",
+            "text": "Word choices in line with other outlets covering the story."
+          },
+          {
+            "sign": "+",
+            "text": "100% of its names and figures also appear in other outlets' coverage."
+          }
+        ],
+        "story": 2
       }
     }
   ]

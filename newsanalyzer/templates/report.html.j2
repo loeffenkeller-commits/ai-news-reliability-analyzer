@@ -122,10 +122,23 @@
   <section class="panel story" id="story-{{ s.id }}">
     <div class="story-head">
       <div>
-        <h3>Story {{ s.id }}: {{ s.headline }}</h3>
-        <div class="meta">{{ s.outlets|length }} outlets · {{ s.n_articles }} articles · grouping confidence {{ s.confidence|pct }}</div>
+        <h3>Story {{ s.id }}: {{ s.neutral_headline or s.headline }}</h3>
+        <div class="meta">{{ s.outlets|length }} outlets · {{ s.n_articles }} articles · grouping confidence {{ s.confidence|pct }} · importance {{ '%.0f'|format(s.importance) }}</div>
+      </div>
+      <div class="chips" style="justify-content:flex-end">
+        {% if s.hype.overblown %}<span class="chip" style="background:#b3412e;color:#fff">Overblown · hype {{ '%.0f'|format(s.hype.score) }}/100</span>{% endif %}
+        {% if s.slant.heavy %}<span class="chip" style="background:#fff4e0;color:#9a5b00">Heavily slanted</span>{% endif %}
       </div>
     </div>
+    {% if s.summary %}
+    <h4>What happened</h4>
+    <p style="margin:0">{% for x in s.summary %}{{ x.text }} {% endfor %}</p>
+    <div class="meta">Sentences most outlets' facts agree on, from {{ s.summary|map(attribute='outlet')|unique|join(', ') }}</div>
+    {% endif %}
+    {% if s.hype.overblown and s.hype.reasons %}
+    <h4>Why it looks overblown</h4>
+    {% for x in s.hype.reasons %}<div class="note more_charged">{{ x }}</div>{% endfor %}
+    {% endif %}
     <div class="chips" style="margin-top:8px">{% for k in s.keywords %}<span class="chip">{{ k }}</span>{% endfor %}</div>
 
     <h4>Vector agreement</h4>

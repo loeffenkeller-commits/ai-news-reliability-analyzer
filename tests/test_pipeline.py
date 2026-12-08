@@ -21,11 +21,11 @@ def story_with(result, word):
                 any(word.lower() in result["articles"][i]["title"].lower() for i in s["articles"]))
 
 
-def test_groups_the_three_multi_outlet_stories(result):
+def test_groups_the_four_multi_outlet_stories(result):
     multi = [s for s in result["stories"] if s["multi_outlet"]]
-    assert len(multi) == 3
+    assert len(multi) == 4
     sizes = sorted(len(s["outlets"]) for s in multi)
-    assert sizes == [4, 4, 5]
+    assert sizes == [4, 4, 4, 5]
     singles = [s for s in result["stories"] if not s["multi_outlet"]]
     assert len(singles) == 2
 
