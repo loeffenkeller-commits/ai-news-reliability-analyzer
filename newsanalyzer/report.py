@@ -81,7 +81,8 @@ def console_summary(result: dict, max_stories: int = 8) -> str:
     for o in result["outlets"]:
         terms = ", ".join(o["top_charged_terms"][:3])
         lines.append(f"  {o['score']:5.1f}  {o['outlet']:<28} {o['articles']:>3} articles"
-                     + (f"   charged: {terms}" if terms else ""))
+                     + (f"   charged: {terms}" if terms else "")
+                     + ("   [paywalled: summaries only]" if o.get("limited_text") else ""))
     arts = result["articles"]
     for s in [s for s in result["stories"] if s["multi_outlet"]][:max_stories]:
         lines.append("")

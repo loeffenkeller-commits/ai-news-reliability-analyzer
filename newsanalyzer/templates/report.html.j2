@@ -99,8 +99,8 @@
       {% for o in r.outlets %}
         <tr>
           <td class="muted">{{ loop.index }}</td>
-          <td><b>{{ o.outlet }}</b>{% if o.prior is not none %} <span class="muted">(prior {{ o.prior }})</span>{% endif %}</td>
-          <td class="num"><span class="score" style="--c: {{ o.score|score_color }}">{{ o.score }}</span></td>
+          <td><b>{{ o.outlet }}</b>{% if o.prior is not none %} <span class="muted">(prior {{ o.prior }})</span>{% endif %}{% if o.limited_text %}<div class="meta">paywalled or blocked - only feed summaries were available, so this score says little</div>{% endif %}</td>
+          <td class="num">{% if o.limited_text %}<span class="score" style="--c: #9ca3af">n/a</span>{% else %}<span class="score" style="--c: {{ o.score|score_color }}">{{ o.score }}</span>{% endif %}</td>
           {% for k in ['sourcing', 'neutral_language', 'corroboration'] %}
           <td>{% if k in o.components %}<div class="bar" title="{{ o.components[k]|pct }}"><span style="width: {{ o.components[k]|pct }}"></span></div>{% else %}<span class="muted">–</span>{% endif %}</td>
           {% endfor %}

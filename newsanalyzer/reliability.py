@@ -281,8 +281,12 @@ def score_outlets(articles: list[Article], scores: list[dict], framings: list[Fr
             for m in framings[i].mentions:
                 if not m.in_quote and m.charge >= 0.6:
                     charged[m.term] += 1
+        full_share = sum(1 for i in idxs if articles[i].full_text) / len(idxs)
+        mean_words = statistics.fmean(framings[i].word_count for i in idxs)
         out.append({
             "outlet": outlet,
+            # paywalled / blocked: we only saw feed summaries, so the score says little about the outlet
+            "limited_text": full_share < 0.4 and mean_words < 150,
             "score": round(final, 1),
             "text_score": round(text_score, 1),
             "prior": prior,
@@ -292,5 +296,5 @@ def score_outlets(articles: list[Article], scores: list[dict], framings: list[Fr
             "loaded_per_100w": round(statistics.fmean(framings[i].metrics["loaded_per_100w"] for i in idxs), 3),
             "top_charged_terms": [t for t, _ in sorted(charged.items(), key=lambda kv: -kv[1])[:5]],
         })
-    out.sort(key=lambda o: -o["score"])
+    out.sort(key=lambda o: (o["limited_text"], -o["score"]))
     return out

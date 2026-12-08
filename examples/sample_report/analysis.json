@@ -1,7 +1,7 @@
 {
   "title": "Sample report (synthetic outlets)",
   "topic": null,
-  "generated_at": "2026-12-08T17:37:16+00:00",
+  "generated_at": "2026-12-08T18:09:43+00:00",
   "version": "1.0.0",
   "counts": {
     "articles": 20,
@@ -2019,6 +2019,7 @@
   "outlets": [
     {
       "outlet": "Meridian Wire",
+      "limited_text": false,
       "score": 82.6,
       "text_score": 82.6,
       "prior": null,
@@ -2039,6 +2040,7 @@
     },
     {
       "outlet": "Summit Daily Post",
+      "limited_text": false,
       "score": 73.3,
       "text_score": 73.3,
       "prior": null,
@@ -2059,6 +2061,7 @@
     },
     {
       "outlet": "Coastal Dispatch",
+      "limited_text": false,
       "score": 70.5,
       "text_score": 70.5,
       "prior": null,
@@ -2084,6 +2087,7 @@
     },
     {
       "outlet": "Lakeview Ledger",
+      "limited_text": false,
       "score": 57.2,
       "text_score": 57.2,
       "prior": null,
@@ -2110,6 +2114,7 @@
     },
     {
       "outlet": "Northgate Herald",
+      "limited_text": false,
       "score": 54.4,
       "text_score": 54.4,
       "prior": null,
@@ -2136,6 +2141,7 @@
     },
     {
       "outlet": "The Evening Bugle",
+      "limited_text": false,
       "score": 44.7,
       "text_score": 44.7,
       "prior": null,
@@ -2651,16 +2657,16 @@
           "port calder",
           "harbor square",
           "martin oyelaran",
-          "samir kostas",
-          "ines halloran"
+          "ines halloran",
+          "samir kostas"
         ],
         "entity_display": {
           "dana reyes": "Dana Reyes",
           "port calder": "Port Calder",
           "harbor square": "Harbor Square",
           "martin oyelaran": "Martin Oyelaran",
-          "samir kostas": "Samir Kostas",
-          "ines halloran": "Ines Halloran"
+          "ines halloran": "Ines Halloran",
+          "samir kostas": "Samir Kostas"
         },
         "figures": [
           {
@@ -3005,13 +3011,13 @@
           }
         ],
         "consensus_entities": [
-          "port calder",
           "dana reyes",
+          "port calder",
           "chamber of commerce"
         ],
         "entity_display": {
-          "port calder": "Port Calder",
           "dana reyes": "Dana Reyes",
+          "port calder": "Port Calder",
           "chamber of commerce": "Chamber of Commerce"
         },
         "figures": []
@@ -3856,20 +3862,20 @@
           }
         ],
         "consensus_entities": [
+          "lena varga",
           "interior ministry",
           "arland",
           "tessin",
-          "lena varga",
-          "regional refugee council",
-          "veloria"
+          "veloria",
+          "regional refugee council"
         ],
         "entity_display": {
+          "lena varga": "Lena Varga",
           "interior ministry": "Interior Ministry",
           "arland": "Arland",
           "tessin": "Tessin",
-          "lena varga": "Lena Varga",
-          "regional refugee council": "Regional Refugee Council",
-          "veloria": "Veloria"
+          "veloria": "Veloria",
+          "regional refugee council": "Regional Refugee Council"
         },
         "figures": [
           {

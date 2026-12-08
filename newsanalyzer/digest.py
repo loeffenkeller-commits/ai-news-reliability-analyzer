@@ -139,7 +139,7 @@ def build_digest(result: dict, report_url: str | None = None, max_top: int = 6, 
     top_cards = [_card(s, result, terms) for s in top]
     flagged_cards = [_card(s, result, terms) for s in flagged]
 
-    outlets = [o for o in result["outlets"] if o["articles"] >= 2] or result["outlets"]
+    outlets = [o for o in result["outlets"] if o["articles"] >= 2 and not o.get("limited_text")] or result["outlets"]
     calmest = max(outlets, key=lambda o: o["score"]) if outlets else None
     loudest = max(outlets, key=lambda o: o["loaded_per_100w"]) if outlets else None
     quick = []
@@ -152,8 +152,9 @@ def build_digest(result: dict, report_url: str | None = None, max_top: int = 6, 
         quick.append(("Most reliable", f"{calmest['outlet']} (score {calmest['score']:.0f})"))
     if loudest and loudest["loaded_per_100w"] > 0:
         quick.append(("Most loaded", f"{loudest['outlet']} ({loudest['loaded_per_100w']:.1f} charged words per 100)"))
-    scoreboard = [{"outlet": o["outlet"], "score": o["score"], "color": score_hex(o["score"]),
-                   "loaded": o["loaded_per_100w"], "articles": o["articles"],
+    scoreboard = [{"outlet": o["outlet"], "score": o["score"],
+                   "color": "#9ca3af" if o.get("limited_text") else score_hex(o["score"]),
+                   "loaded": o["loaded_per_100w"], "articles": o["articles"], "limited": o.get("limited_text", False),
                    "charged": o["top_charged_terms"][:3]} for o in result["outlets"]]
 
     ctx = {
@@ -218,7 +219,8 @@ def _plain_text(ctx: dict) -> str:
             card(c, n, flagged=True)
     L += ["", "OUTLET SCORECARD (text-based reliability, 0-100)"]
     for o in ctx["scoreboard"]:
-        L.append(f"  {o['score']:5.1f}  {o['outlet']}  ({o['articles']} articles, {o['loaded']:.1f} loaded words/100)")
+        note = "  [paywalled: summaries only, score not meaningful]" if o["limited"] else ""
+        L.append(f"  {o['score']:5.1f}  {o['outlet']}  ({o['articles']} articles, {o['loaded']:.1f} loaded words/100){note}")
     if ctx["report_url"]:
         L += ["", f"Full report: {ctx['report_url']}"]
     L += ["", "Scores describe how stories are written (sourcing, wording, agreement between outlets), not whether they are true."]

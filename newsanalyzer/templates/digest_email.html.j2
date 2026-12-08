@@ -191,8 +191,8 @@
       </tr>
       {% for o in scoreboard %}
       <tr>
-        <td style="padding:5px 0;border-top:1px solid #f0f1f3;">{{ o.outlet }} <span style="{{ small }}">({{ o.articles }})</span></td>
-        <td style="padding:5px 0;border-top:1px solid #f0f1f3;text-align:center;">{{ score(o.score) }}</td>
+        <td style="padding:5px 0;border-top:1px solid #f0f1f3;">{{ o.outlet }} <span style="{{ small }}">({{ o.articles }})</span>{% if o.limited %}<div style="font-size:11px;color:#9ca3af;">paywalled - only saw summaries</div>{% endif %}</td>
+        <td style="padding:5px 0;border-top:1px solid #f0f1f3;text-align:center;">{% if o.limited %}<span style="display:inline-block;min-width:34px;text-align:center;background:#d1d5db;color:#374151;border-radius:5px;padding:1px 5px;font-size:12.5px;">n/a</span>{% else %}{{ score(o.score) }}{% endif %}</td>
         <td style="padding:5px 0;border-top:1px solid #f0f1f3;text-align:right;">{{ '%.1f'|format(o.loaded) }}</td>
         <td style="padding:5px 0 5px 12px;border-top:1px solid #f0f1f3;{{ small }}">{{ o.charged|join(', ') }}</td>
       </tr>
